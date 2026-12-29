@@ -19,6 +19,7 @@
   <script src="protein.js?v=redesign" defer></script>
   <script src="hero-stars.js" defer></script>
   <script src="award-wireframe.js?v=still-center" defer></script>
+  <script src="method-path.js" defer></script>
   <script src="site.js?v=redesign" defer></script>
   <script src="guide.js" defer></script>
   <!-- Remove preview.js before merging. It only adds the color switch. -->
@@ -242,6 +243,64 @@
                   </figure>
                   <p>Try new versions of the best ones. The strongest can move to lab testing.</p>
                 </section>
+                <svg class="method-path" aria-hidden="true" focusable="false">
+                  <defs>
+                    <filter id="method-blur-wide" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="16"/>
+                    </filter>
+                    <filter id="method-blur-mid" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="4.5"/>
+                    </filter>
+                    <filter id="method-blur-soft" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="1"/>
+                    </filter>
+                    <filter id="method-blur-flow" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="3.5"/>
+                    </filter>
+                    <filter id="method-blur-mask" filterUnits="userSpaceOnUse">
+                      <feGaussianBlur stdDeviation="16"/>
+                    </filter>
+                    <linearGradient id="method-grad-1" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" class="mp-s1" stop-opacity="0"/>
+                      <stop offset="12%" class="mp-s1" stop-opacity="1"/>
+                      <stop offset="44%" class="mp-s1" stop-opacity="1"/>
+                      <stop offset="60%" class="mp-s2" stop-opacity="1"/>
+                      <stop offset="100%" class="mp-s2" stop-opacity="1"/>
+                    </linearGradient>
+                    <linearGradient id="method-grad-2" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" class="mp-s2" stop-opacity="1"/>
+                      <stop offset="18%" class="mp-s2" stop-opacity="1"/>
+                      <stop offset="82%" class="mp-s3" stop-opacity="1"/>
+                      <stop offset="100%" class="mp-s3" stop-opacity="1"/>
+                    </linearGradient>
+                    <linearGradient id="method-grad-3" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" class="mp-s3" stop-opacity="1"/>
+                      <stop offset="40%" class="mp-s3" stop-opacity="1"/>
+                      <stop offset="56%" class="mp-s4" stop-opacity="1"/>
+                      <stop offset="88%" class="mp-s4" stop-opacity="1"/>
+                      <stop offset="100%" class="mp-s4" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="method-grad-mobile" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" class="mp-s1" stop-opacity="0"/>
+                      <stop offset="8%" class="mp-s1" stop-opacity="1"/>
+                      <stop offset="36%" class="mp-s2" stop-opacity="1"/>
+                      <stop offset="66%" class="mp-s3" stop-opacity="1"/>
+                      <stop offset="92%" class="mp-s4" stop-opacity="1"/>
+                      <stop offset="100%" class="mp-s4" stop-opacity="0"/>
+                    </linearGradient>
+                    <mask id="method-reveal-mask" maskUnits="userSpaceOnUse">
+                      <path class="method-reveal-stroke" pathLength="1" fill="none" stroke="white" stroke-width="120" stroke-linecap="round" filter="url(#method-blur-mask)"/>
+                    </mask>
+                  </defs>
+                  <g class="method-path-masked" mask="url(#method-reveal-mask)">
+                    <g class="method-layer-aura" filter="url(#method-blur-wide)"></g>
+                    <g class="method-layer-ribbon" filter="url(#method-blur-mid)"></g>
+                    <g class="method-layer-core" filter="url(#method-blur-soft)"></g>
+                    <g class="method-layer-sheen"></g>
+                  </g>
+                  <path class="method-lead-spark" pathLength="1" fill="none" filter="url(#method-blur-flow)"/>
+                  <path class="method-flow-pulse" pathLength="1" fill="none" filter="url(#method-blur-flow)"/>
+                </svg>
               </div>
             </template>
           </article>

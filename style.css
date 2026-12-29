@@ -1106,27 +1106,202 @@ nav a { font-weight: 500; }
   :is(.problem-panels, .objective-panels) > .highlight-panel { grid-template-rows: subgrid; grid-row: span 3; }
 }
 
-/* Method: a colored path runs behind the four steps */
-.method-panels { --path: 1.5rem; --panel-gap: clamp(2.4rem, 4.6vw, 3.8rem); position: relative; isolation: isolate; counter-reset: step; }
+/* Method: a continuous luminous path flowing around the four steps */
+.method-panels {
+  --panel-gap: clamp(2rem, 3.8vw, 3.4rem);
+  --method-row-gap: 6.4rem;
+  position: relative;
+  isolation: isolate;
+  counter-reset: step;
+  column-gap: var(--panel-gap);
+  row-gap: var(--method-row-gap);
+  padding: 4.2rem 3.4rem 1.25rem 0;
+}
 .method-panels > .highlight-panel::after { display: none !important; }
-.method-panels::before { content: ""; position: absolute; z-index: -1; background: linear-gradient(180deg, var(--step-1) 8%, var(--step-3) 50%, var(--step-4) 92%); }
-.method-panels > .highlight-panel { --step: var(--step-1); counter-increment: step; border: 2px solid var(--step); background: color-mix(in srgb, var(--step) 11%, var(--panel)); }
-.method-panels > :nth-child(2) { --step: var(--step-2); }
-.method-panels > :nth-child(3) { --step: var(--step-3); }
-.method-panels > :nth-child(4) { --step: var(--step-4); }
-.method-panels h4 { display: flex; align-items: center; gap: .7rem; }
-.method-panels h4::before { content: counter(step); display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--step); color: #0a0f14; font-size: 1.05rem; letter-spacing: 0; }
-@media (width > 45rem) {
-  .method-panels::before {
-    inset: calc(25% - var(--path) / 2) calc(25% - var(--path) / 2) calc(25% - var(--path) / 2) 25%;
-    padding: var(--path) var(--path) var(--path) 0;
-    border-radius: 0 3rem 3rem 0;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
+.method-panels::before { content: none; }
+.method-path {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.method-path .mp-s1 { stop-color: var(--step-1); }
+.method-path .mp-s2 { stop-color: var(--step-2); }
+.method-path .mp-s3 { stop-color: var(--step-3); }
+.method-path .mp-s4 { stop-color: var(--step-4); }
+.method-layer-aura { opacity: .4; }
+.method-layer-ribbon { opacity: .78; }
+.method-layer-core { opacity: .95; }
+.method-layer-sheen { opacity: .72; mix-blend-mode: screen; }
+.method-lead-spark {
+  stroke: var(--ink);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.method-flow-pulse {
+  stroke: var(--ink);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.method-reveal-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.method-panels > .highlight-panel {
+  --step: var(--step-1);
+  --step-delay: 0ms;
+  position: relative;
+  z-index: 1;
+  counter-increment: step;
+  padding: 1.75rem clamp(1.1rem, 1.85vw, 1.5rem) clamp(1.1rem, 1.75vw, 1.4rem);
+  border: 1px solid color-mix(in srgb, var(--step) 18%, color-mix(in srgb, var(--line) 58%, transparent));
+  border-top-color: color-mix(in srgb, var(--step) 26%, transparent);
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(115% 65% at 18% 0%, color-mix(in srgb, var(--step) 15%, transparent), transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 74%, transparent), color-mix(in srgb, var(--background) 58%, transparent));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--step) 28%, transparent),
+    0 1rem 2.4rem color-mix(in srgb, var(--background) 52%, transparent);
+}
+.method-panels > .highlight-panel:nth-of-type(2) { --step: var(--step-2); }
+.method-panels > .highlight-panel:nth-of-type(3) { --step: var(--step-3); }
+.method-panels > .highlight-panel:nth-of-type(4) { --step: var(--step-4); }
+.method-panels h4 {
+  display: block;
+  margin: 0;
+  color: var(--ink);
+}
+.method-panels h4::before {
+  content: counter(step);
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--step) 68%, var(--ink)), var(--step) 72%);
+  color: var(--background);
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--background) 88%, transparent),
+    0 0 0 5.5px color-mix(in srgb, var(--step) 46%, transparent),
+    0 0 1.6rem color-mix(in srgb, var(--step) 76%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .method-panels.is-path-active .method-reveal-stroke {
+    animation: method-path-draw 1.5s cubic-bezier(.38, .06, .52, .96) both;
+  }
+  .method-panels.is-path-active .method-lead-spark {
+    stroke-dasharray: .075 1.2;
+    animation: method-lead-run 1.5s cubic-bezier(.38, .06, .52, .96) both;
+  }
+  .method-panels.is-path-active .method-flow-pulse {
+    stroke-dasharray: .13 1.1;
+    animation: method-flow-drift 12s linear 1.75s infinite;
+  }
+  .method-panels.is-path-active > .highlight-panel {
+    animation: method-step-brighten 560ms cubic-bezier(.22, .78, .28, 1) var(--step-delay) both;
+  }
+  .method-panels.is-path-active > .highlight-panel h4::before {
+    animation: method-orb-bloom 580ms cubic-bezier(.22, .82, .28, 1) var(--step-delay) both;
+  }
+}
+@keyframes method-path-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes method-lead-run {
+  0% { stroke-dashoffset: .075; opacity: 0; }
+  8% { opacity: .6; }
+  86% { opacity: .52; }
+  100% { stroke-dashoffset: -1.04; opacity: 0; }
+}
+@keyframes method-flow-drift {
+  0% { stroke-dashoffset: .13; opacity: 0; }
+  10% { opacity: .32; }
+  86% { opacity: .32; }
+  100% { stroke-dashoffset: -1.05; opacity: 0; }
+}
+@keyframes method-step-brighten {
+  0% {
+    opacity: .42;
+    border-color: color-mix(in srgb, var(--step) 8%, color-mix(in srgb, var(--line) 45%, transparent));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--step) 8%, transparent),
+      0 1rem 2.4rem color-mix(in srgb, var(--background) 52%, transparent);
+  }
+  52% {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--step) 44%, color-mix(in srgb, var(--line) 65%, transparent));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--step) 58%, transparent),
+      0 0 2rem color-mix(in srgb, var(--step) 22%, transparent),
+      0 1rem 2.4rem color-mix(in srgb, var(--background) 52%, transparent);
+  }
+  100% {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--step) 18%, color-mix(in srgb, var(--line) 58%, transparent));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--step) 28%, transparent),
+      0 1rem 2.4rem color-mix(in srgb, var(--background) 52%, transparent);
+  }
+}
+@keyframes method-orb-bloom {
+  0% {
+    opacity: .34;
+    transform: translate(-50%, -50%) scale(.84);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--background) 88%, transparent),
+      0 0 0 5px color-mix(in srgb, var(--step) 18%, transparent),
+      0 0 .4rem color-mix(in srgb, var(--step) 24%, transparent);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.13);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--background) 88%, transparent),
+      0 0 0 6px color-mix(in srgb, var(--step) 68%, transparent),
+      0 0 2.3rem color-mix(in srgb, var(--step) 92%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow:
+      0 0 0 4px color-mix(in srgb, var(--background) 88%, transparent),
+      0 0 0 5.5px color-mix(in srgb, var(--step) 46%, transparent),
+      0 0 1.6rem color-mix(in srgb, var(--step) 76%, transparent);
   }
 }
 @media (width <= 45rem) {
-  .method-panels::before { inset: 2rem calc(50% - var(--path) / 2); }
+  .method-panels {
+    row-gap: 1.75rem;
+    padding: 1.4rem 0 1.5rem 3rem;
+  }
+  .method-panels > .highlight-panel {
+    padding: 1.05rem 1.05rem 1.15rem;
+    background:
+      radial-gradient(95% 100% at 0% 18%, color-mix(in srgb, var(--step) 15%, transparent), transparent 68%),
+      linear-gradient(180deg, color-mix(in srgb, var(--panel) 76%, transparent), color-mix(in srgb, var(--background) 60%, transparent));
+  }
+  .method-panels h4::before {
+    top: 1.55rem;
+    left: -1.8rem;
+    width: 2rem;
+    height: 2rem;
+    font-size: .95rem;
+  }
 }
 
 /* Presentations */

@@ -11,12 +11,12 @@
   let activePost = -1;
   let syncing = false;
   let closing = false;
-
   function requestedPost() {
     return postLinks.findIndex(link => link.hash === location.hash);
   }
 
   function renderPost(index) {
+    methodPath.teardown();
     const link = postLinks[index];
     const post = link.closest('article');
     title.textContent = link.textContent;
@@ -58,6 +58,9 @@
 
   function revealNote(direction) {
     const header = reader.querySelector('.reader-header');
+    if (body.querySelector('.method-panels')) {
+      return play([[header, [{ opacity: 0 }, resting], 215]]);
+    }
     const panels = [...body.querySelectorAll('.highlight-panel')];
     const offset = direction ? { opacity: 0, transform: `translateX(${direction * 13}px)` } : { opacity: 0, transform: 'translateY(8px)' };
     return play([
@@ -74,6 +77,7 @@
       while (requestedPost() !== activePost) {
         const index = requestedPost();
         if (index < 0) {
+          methodPath.teardown();
           const elsewhere = location.hash && location.hash !== '#notes';
           if (!elsewhere) await play([[reader, [resting, { opacity: 0, transform: 'translateY(5px)' }], 170]]);
           reader.hidden = true;
@@ -97,6 +101,7 @@
           cards.hidden = true;
           reader.hidden = false;
           overview.scrollIntoView({ block: 'start', behavior: 'instant' });
+          methodPath.setup(body.querySelector('.method-panels'));
           title.focus({ preventScroll: true });
           await revealNote(0);
         } else {
@@ -106,6 +111,7 @@
           postLinks[index].setAttribute('aria-expanded', 'true');
           renderPost(index);
           overview.scrollIntoView({ block: 'start', behavior: 'instant' });
+          methodPath.setup(body.querySelector('.method-panels'));
           title.focus({ preventScroll: true });
           await revealNote(direction);
         }
