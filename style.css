@@ -1476,6 +1476,280 @@ nav a { font-weight: 500; }
 
 @media (width <= 23rem) { nav { flex-wrap: wrap; } }
 
+/* Research note scenes (problem & objective notes) */
+.note-scene {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 48%, var(--line));
+  border-radius: .75rem;
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 42%, color-mix(in srgb, var(--raised) 82%, transparent), transparent 74%),
+    linear-gradient(165deg, color-mix(in srgb, var(--panel) 94%, var(--background)), var(--background));
+}
+.note-scene-problem { aspect-ratio: 260 / 220; }
+.note-scene-objective { aspect-ratio: 300 / 220; }
+.note-scene > .scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.note-scene-render {
+  display: grid;
+  place-items: center;
+  padding: .45rem;
+  background:
+    radial-gradient(circle 48% at 50% 34%, rgb(var(--structure-binder) / .15), transparent 70%),
+    radial-gradient(circle 48% at 50% 72%, rgb(var(--structure-target) / .14), transparent 72%),
+    linear-gradient(165deg, color-mix(in srgb, var(--raised) 55%, var(--panel)), var(--background));
+}
+.problem-panels .highlight-panel .note-scene-render img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* Shared SVG palette stops & strokes tied to theme CSS variables */
+.scene-svg .sg-bg, .zoom-overlay .sg-bg { stop-color: var(--background); }
+.scene-svg .sg-panel, .zoom-overlay .sg-panel { stop-color: var(--panel); }
+.scene-svg .sg-raised, .zoom-overlay .sg-raised { stop-color: var(--raised); }
+.scene-svg .sg-accent, .zoom-overlay .sg-accent { stop-color: var(--accent); }
+.scene-svg .sg-binder, .zoom-overlay .sg-binder { stop-color: rgb(var(--structure-binder)); }
+.scene-svg .sg-binder-hi { stop-color: color-mix(in srgb, rgb(var(--structure-binder)) 58%, white); }
+.scene-svg .sg-binder-lo { stop-color: color-mix(in srgb, rgb(var(--structure-binder)) 58%, black); }
+.scene-svg .sg-target { stop-color: rgb(var(--structure-target)); }
+.scene-svg .sg-target-hi { stop-color: color-mix(in srgb, rgb(var(--structure-target)) 68%, white); }
+.scene-svg .sg-target-bright { stop-color: color-mix(in srgb, rgb(var(--structure-target)) 72%, #d8f28a); }
+.scene-svg .sg-target-olive { stop-color: color-mix(in srgb, rgb(var(--structure-target)) 74%, #b5c95c); }
+.scene-svg .sg-target-lo { stop-color: color-mix(in srgb, rgb(var(--structure-target)) 55%, black); }
+.scene-svg .sg-target-deep { stop-color: color-mix(in srgb, rgb(var(--structure-target)) 44%, #061a0c); }
+.scene-svg .sg-near, .zoom-overlay .sg-near { stop-color: rgb(var(--structure-near)); fill: rgb(var(--structure-near)); }
+.scene-svg .sg-active { fill: rgb(var(--structure-active)); }
+.scene-svg .sg-panel-fill { fill: var(--panel); }
+.scene-svg .sg-stroke-line { stroke: var(--line-strong); }
+.scene-svg .sg-stroke-subtle { stroke: var(--subtle); }
+.scene-svg .sg-stroke-accent, .zoom-overlay .sg-stroke-accent { stroke: var(--accent); }
+.scene-svg .sg-stroke-binder { stroke: rgb(var(--structure-binder)); }
+.zoom-overlay .sg-stroke-near { stroke: rgb(var(--structure-near)); }
+
+/* Objective panel 1: zoom-in composition */
+.note-scene-zoom {
+  background:
+    radial-gradient(circle 40% at 25% 50%, rgb(var(--structure-binder) / .1), transparent 72%),
+    radial-gradient(circle 48% at 75% 50%, color-mix(in srgb, var(--raised) 88%, transparent), transparent 74%),
+    linear-gradient(165deg, color-mix(in srgb, var(--panel) 94%, var(--background)), var(--background));
+}
+.note-scene-zoom .zoom-whole {
+  position: absolute;
+  left: 1.333%;
+  top: 17.273%;
+  width: 48%;
+  height: 65.455%;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+}
+.note-scene-zoom .zoom-loupe {
+  position: absolute;
+  left: 52.667%;
+  top: 20%;
+  width: 44%;
+  height: 60%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 38% 34%, color-mix(in srgb, var(--raised) 90%, transparent), var(--background) 82%);
+  box-shadow:
+    inset 0 0 1rem color-mix(in srgb, var(--background) 65%, transparent),
+    0 .35rem 1.25rem color-mix(in srgb, var(--background) 78%, transparent);
+}
+.note-scene-zoom .zoom-closeup {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  border-radius: 0;
+  background: transparent;
+}
+.note-scene-zoom .zoom-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Purposeful one-shot scene animations (plays once when note opens) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Problem 1: blight takes hold on the affected leaf */
+  .scene-crop .ct-diseased {
+    transform-box: fill-box;
+    transform-origin: 6% 48%;
+    animation: ns-leaf-droop 1.25s cubic-bezier(.22, .8, .28, 1) .2s both;
+  }
+  .scene-crop .ct-blight {
+    transform-box: fill-box;
+    transform-origin: 62% 50%;
+    animation: ns-blight-bloom 1.2s cubic-bezier(.22, .78, .28, 1) .25s both;
+  }
+
+  /* Problem 2: enzymes drifting out from invading hypha */
+  .scene-attack .fa-breach {
+    animation: ns-fade-soft 1.1s ease-out .15s both;
+  }
+  .scene-attack .fa-enz {
+    animation-duration: 1.05s;
+    animation-timing-function: cubic-bezier(.2, .82, .26, 1);
+    animation-fill-mode: both;
+  }
+  .scene-attack .fa-enz-1 { --dx: 24px; --dy: -4px; animation-name: ns-enz-drift; animation-delay: .18s; }
+  .scene-attack .fa-enz-2 { --dx: 10px; --dy: -20px; animation-name: ns-enz-drift; animation-delay: .26s; }
+  .scene-attack .fa-enz-3 { --dx: -18px; --dy: -12px; animation-name: ns-enz-drift; animation-delay: .32s; }
+  .scene-attack .fa-enz-4 { --dx: -32px; --dy: 6px; animation-name: ns-enz-drift; animation-delay: .38s; }
+  .scene-attack .fa-enz-5 { --dx: -8px; --dy: -28px; animation-name: ns-enz-drift; animation-delay: .44s; }
+  .scene-attack .fa-enz-6 { --dx: 32px; --dy: 8px; animation-name: ns-enz-drift; animation-delay: .48s; }
+
+  /* Problem 3: gentle complex reveal */
+  .note-scene-render img {
+    animation: ns-complex-settle 1.05s cubic-bezier(.22, .8, .28, 1) .18s both;
+  }
+
+  /* Problem 4: fine mist settling on healthy leaf */
+  .scene-spray .ps-plume {
+    animation: ns-fade-soft 1.1s ease-out .16s both;
+  }
+  .scene-spray .ps-mist-1 { animation: ns-mist-drift 1.05s cubic-bezier(.18, .82, .28, 1) .16s both; }
+  .scene-spray .ps-mist-2 { animation: ns-mist-drift 1.15s cubic-bezier(.18, .82, .28, 1) .28s both; }
+  .scene-spray .ps-mist-3 { animation: ns-mist-drift 1.2s cubic-bezier(.18, .82, .28, 1) .38s both; }
+  .scene-spray .ps-settled {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ns-drop-settle .85s cubic-bezier(.2, .85, .3, 1) .55s both;
+  }
+  .scene-spray .ps-sheen {
+    animation: ns-fade-soft 1s ease-out .5s both;
+  }
+
+  /* Objective 1: zoom reticle locks and close-up opens */
+  .note-scene-zoom .ob-zoom-reticle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ns-reticle-lock .9s cubic-bezier(.22, .82, .28, 1) .16s both;
+  }
+  .note-scene-zoom .ob-zoom-line {
+    animation: ns-line-draw .85s cubic-bezier(.25, .8, .3, 1) .28s both;
+  }
+  .note-scene-zoom .ob-zoom-cone {
+    animation: ns-fade-soft .85s ease-out .38s both;
+  }
+  .note-scene-zoom .zoom-loupe,
+  .note-scene-zoom .ob-zoom-ring,
+  .note-scene-zoom .ob-zoom-glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ns-loupe-open .95s cubic-bezier(.22, .84, .28, 1) .32s both;
+  }
+
+  /* Objective 2: reshaped protein glides into enzyme pocket */
+  .scene-fit .ob-fit-arrow {
+    animation: ns-arrow-nudge .8s cubic-bezier(.22, .82, .28, 1) .2s both;
+  }
+  .scene-fit .ob-fit-binder-new {
+    animation: ns-binder-seat 1.1s cubic-bezier(.2, .84, .26, 1) .26s both;
+  }
+  .scene-fit .ob-fit-seat-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ns-contact-bloom .7s ease-out .82s both;
+  }
+  .scene-fit .ob-fit-contacts {
+    animation: ns-fade-soft .6s ease-out .86s both;
+  }
+
+  /* Objective 3: one binder fans out to three distinct fungal enzymes */
+  .scene-multi .ob-m-path {
+    stroke-dasharray: 1;
+    animation: ns-path-fan .85s cubic-bezier(.25, .82, .3, 1) both;
+  }
+  .scene-multi .ob-m-path-1 { animation-delay: .18s; }
+  .scene-multi .ob-m-path-2 { animation-delay: .3s; }
+  .scene-multi .ob-m-path-3 { animation-delay: .42s; }
+  .scene-multi .ob-m-target {
+    animation: ns-target-meet .8s cubic-bezier(.22, .84, .28, 1) both;
+  }
+  .scene-multi .ob-m-target-1 { animation-delay: .32s; }
+  .scene-multi .ob-m-target-2 { animation-delay: .44s; }
+  .scene-multi .ob-m-target-3 { animation-delay: .56s; }
+}
+
+@keyframes ns-leaf-droop {
+  from { transform: rotate(-4.5deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes ns-blight-bloom {
+  from { opacity: .18; transform: scale(.58); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ns-enz-drift {
+  from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.55); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes ns-complex-settle {
+  from { opacity: .68; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ns-mist-drift {
+  from { opacity: 0; transform: translate(-22px, -18px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+@keyframes ns-drop-settle {
+  from { opacity: 0; transform: translate(-6px, -6px) scale(.75); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes ns-fade-soft {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ns-reticle-lock {
+  from { opacity: 0; transform: scale(1.28); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ns-line-draw {
+  from { stroke-dashoffset: 145; opacity: 0; }
+  20% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes ns-loupe-open {
+  from { opacity: 0; transform: scale(.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ns-arrow-nudge {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ns-binder-seat {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(0); }
+}
+@keyframes ns-contact-bloom {
+  from { opacity: 0; transform: scale(.65); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ns-path-fan {
+  from { stroke-dashoffset: 1; opacity: .2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes ns-target-meet {
+  from { opacity: .55; transform: translateX(9px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 /* Preview only. Color mock-up built on MSU green, #18453B. Delete with preview.js if it is not chosen. */
 :root[data-theme='msu'] {
   --background: #06140f;

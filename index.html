@@ -127,22 +127,415 @@
               <div class="highlight-panels problem-panels">
                 <section class="highlight-panel">
                   <h4>The crop threat</h4>
-                  <img src="highlight-figures/crop-threat.jpg" alt="Potato plant with a diseased leaf, with tubers visible below the soil.">
+                  <div class="note-scene note-scene-problem">
+                    <svg class="scene-svg scene-crop" viewBox="0 0 260 220" role="img" aria-label="Potato plant with underground tubers and one blighted leaf">
+                      <defs>
+                        <radialGradient id="ct-sky-glow" cx="50%" cy="38%" r="58%">
+                          <stop offset="0%" class="sg-raised" stop-opacity=".85"/>
+                          <stop offset="68%" class="sg-panel" stop-opacity=".3"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="ct-soil-top" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#3a271c"/>
+                          <stop offset="45%" stop-color="#261912"/>
+                          <stop offset="100%" stop-color="#170f0b"/>
+                        </linearGradient>
+                        <linearGradient id="ct-soil-deep" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#221610" stop-opacity=".7"/>
+                          <stop offset="100%" stop-color="#110b08"/>
+                        </linearGradient>
+                        <radialGradient id="ct-tuber-a" cx="36%" cy="30%" r="68%">
+                          <stop offset="0%" stop-color="#e5be85"/>
+                          <stop offset="55%" stop-color="#b27f44"/>
+                          <stop offset="100%" stop-color="#64411f"/>
+                        </radialGradient>
+                        <radialGradient id="ct-tuber-b" cx="38%" cy="28%" r="66%">
+                          <stop offset="0%" stop-color="#d8ac70"/>
+                          <stop offset="58%" stop-color="#9c6c36"/>
+                          <stop offset="100%" stop-color="#58381a"/>
+                        </radialGradient>
+                        <radialGradient id="ct-tuber-c" cx="42%" cy="32%" r="65%">
+                          <stop offset="0%" stop-color="#b5864c"/>
+                          <stop offset="62%" stop-color="#7c5328"/>
+                          <stop offset="100%" stop-color="#452b14"/>
+                        </radialGradient>
+                        <linearGradient id="ct-leaf-bright" x1="15%" y1="10%" x2="85%" y2="90%">
+                          <stop offset="0%" stop-color="#73bc59"/>
+                          <stop offset="55%" stop-color="#3f853c"/>
+                          <stop offset="100%" stop-color="#235227"/>
+                        </linearGradient>
+                        <linearGradient id="ct-leaf-mid" x1="20%" y1="10%" x2="85%" y2="90%">
+                          <stop offset="0%" stop-color="#589e48"/>
+                          <stop offset="60%" stop-color="#326c31"/>
+                          <stop offset="100%" stop-color="#1d4421"/>
+                        </linearGradient>
+                        <linearGradient id="ct-leaf-deep" x1="20%" y1="10%" x2="80%" y2="90%">
+                          <stop offset="0%" stop-color="#3a7236"/>
+                          <stop offset="100%" stop-color="#1a391e"/>
+                        </linearGradient>
+                        <linearGradient id="ct-leaf-sick" x1="8%" y1="22%" x2="92%" y2="78%">
+                          <stop offset="0%" stop-color="#5fa045"/>
+                          <stop offset="38%" stop-color="#74a646"/>
+                          <stop offset="72%" stop-color="#9fa84c"/>
+                          <stop offset="100%" stop-color="#a58a44"/>
+                        </linearGradient>
+                        <radialGradient id="ct-blight-spot" cx="55%" cy="50%" r="55%">
+                          <stop offset="0%" stop-color="#2c120b"/>
+                          <stop offset="58%" stop-color="#5e2a18" stop-opacity=".95"/>
+                          <stop offset="85%" stop-color="#9e622b" stop-opacity=".62"/>
+                          <stop offset="100%" stop-color="#b89842" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="ct-stem" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#76b85c"/>
+                          <stop offset="55%" stop-color="#45823d"/>
+                          <stop offset="100%" stop-color="#295426"/>
+                        </linearGradient>
+                      </defs>
+
+                      <rect width="260" height="220" fill="url(#ct-sky-glow)"/>
+
+                      <!-- Soil cross-section -->
+                      <path d="M0 150 Q58 143 125 147 Q192 151 260 145 L260 220 L0 220 Z" fill="url(#ct-soil-top)"/>
+                      <path d="M0 176 Q85 170 156 177 Q215 182 260 174 L260 220 L0 220 Z" fill="url(#ct-soil-deep)"/>
+                      <path d="M0 150 Q58 143 125 147 Q192 151 260 145" fill="none" stroke="#6d4c35" stroke-width="1.3" stroke-opacity=".55"/>
+
+                      <!-- Roots -->
+                      <g fill="none" stroke="#8e6b48" stroke-linecap="round" opacity=".55">
+                        <path d="M124 148 C122 162 106 168 94 176" stroke-width="1.6"/>
+                        <path d="M124 150 C128 164 142 170 154 176" stroke-width="1.6"/>
+                        <path d="M124 152 C121 170 120 184 116 196" stroke-width="1.3"/>
+                        <path d="M108 165 C98 178 90 192 78 202" stroke-width="1"/>
+                        <path d="M138 166 C152 178 166 192 184 198" stroke-width="1"/>
+                        <path d="M122 178 C132 190 138 202 146 210" stroke-width=".9"/>
+                        <path d="M114 168 C100 164 80 166 64 172" stroke-width=".9"/>
+                      </g>
+
+                      <!-- Underground tubers -->
+                      <g class="ct-tubers">
+                        <!-- Back deeper tuber -->
+                        <ellipse cx="117" cy="196" rx="19" ry="12" transform="rotate(-11 117 196)" fill="url(#ct-tuber-c)"/>
+                        <!-- Left tuber -->
+                        <path d="M58 179 C58 168 74 162 90 165 C104 168 111 177 107 187 C103 196 86 200 71 196 C61 193 58 186 58 179 Z" fill="url(#ct-tuber-b)"/>
+                        <path d="M72 172 q4 -1.5 7 0 M89 180 q3.5 -1 6 .5 M76 187 q3 -1 5.5 0" fill="none" stroke="#4f3217" stroke-width="1.2" stroke-linecap="round" opacity=".65"/>
+                        <!-- Right primary tuber -->
+                        <path d="M134 182 C136 170 154 163 175 167 C192 170 202 181 197 192 C192 203 170 207 151 202 C138 198 132 191 134 182 Z" fill="url(#ct-tuber-a)"/>
+                        <ellipse cx="159" cy="175" rx="14" ry="4.5" transform="rotate(-8 159 175)" fill="#fff2d6" opacity=".18"/>
+                        <path d="M148 179 q4 -1.6 7.5 0 M170 176 q4 -1.5 7 .4 M160 191 q4 -1.2 7 0 M181 189 q3.5 -1 6 .4" fill="none" stroke="#533519" stroke-width="1.25" stroke-linecap="round" opacity=".65"/>
+                      </g>
+
+                      <!-- Subtle soil pebbles -->
+                      <g fill="#5b3e2b" opacity=".45">
+                        <circle cx="32" cy="166" r="1.8"/>
+                        <circle cx="46" cy="198" r="1.4"/>
+                        <circle cx="222" cy="168" r="2"/>
+                        <circle cx="212" cy="194" r="1.5"/>
+                        <circle cx="240" cy="186" r="1.2"/>
+                      </g>
+
+                      <!-- Back shadow foliage -->
+                      <g class="ct-foliage-back">
+                        <path d="M121 96 C96 86 78 66 78 52 C98 54 118 72 124 94 Z" fill="url(#ct-leaf-deep)"/>
+                        <path d="M126 88 C144 68 164 56 182 54 C174 72 154 88 128 94 Z" fill="url(#ct-leaf-deep)"/>
+                        <path d="M122 126 C98 124 78 114 66 102 C84 100 108 108 123 122 Z" fill="url(#ct-leaf-deep)"/>
+                      </g>
+
+                      <!-- Main stems and petioles -->
+                      <g fill="none" stroke="url(#ct-stem)" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M124 148 C124 126 122 96 124 54" stroke-width="5.2"/>
+                        <path d="M123 124 C103 116 84 114 62 118" stroke-width="3"/>
+                        <path d="M123 94 C100 84 82 76 62 76" stroke-width="2.8"/>
+                        <path d="M124 112 C142 104 156 100 170 100" stroke-width="2.8"/>
+                        <path d="M124 72 C138 60 150 50 162 44" stroke-width="2.4"/>
+                      </g>
+
+                      <!-- Healthy foreground leaves -->
+                      <g class="ct-foliage-healthy">
+                        <!-- Top terminal leaflet -->
+                        <path d="M124 56 C108 42 108 22 125 14 C142 24 141 44 124 56 Z" fill="url(#ct-leaf-bright)"/>
+                        <path d="M124 53 C124 40 124.5 28 125 18" fill="none" stroke="#a6dd88" stroke-width="1" opacity=".55"/>
+
+                        <!-- Upper-left leaflet pair -->
+                        <path d="M98 83 C82 64 58 58 40 68 C52 84 78 92 98 83 Z" fill="url(#ct-leaf-bright)"/>
+                        <path d="M95 82 C78 76 62 72 45 69" fill="none" stroke="#a6dd88" stroke-width=".95" opacity=".5"/>
+                        <path d="M108 88 C94 82 82 86 72 96 C88 101 102 97 108 88 Z" fill="url(#ct-leaf-mid)"/>
+
+                        <!-- Lower-left leaflet -->
+                        <path d="M96 117 C76 106 50 106 34 121 C52 135 78 134 96 117 Z" fill="url(#ct-leaf-mid)"/>
+                        <path d="M93 117 C74 117 56 118 39 121" fill="none" stroke="#99d27a" stroke-width=".9" opacity=".45"/>
+
+                        <!-- Upper-right healthy leaflet -->
+                        <path d="M134 64 C146 44 168 34 188 40 C178 58 156 68 134 64 Z" fill="url(#ct-leaf-bright)"/>
+                        <path d="M137 62 C152 53 167 46 182 42" fill="none" stroke="#a6dd88" stroke-width=".95" opacity=".5"/>
+
+                        <!-- Small lower-right healthy leaflet -->
+                        <path d="M128 130 C142 122 158 123 168 133 C154 140 139 138 128 130 Z" fill="url(#ct-leaf-mid)"/>
+                      </g>
+
+                      <!-- One clearly diseased leaf on the right -->
+                      <g class="ct-diseased">
+                        <path d="M144 103 C164 84 198 82 222 102 C204 122 169 124 144 103 Z" fill="url(#ct-leaf-sick)"/>
+                        <path d="M147 103 C170 98 193 98 214 102" fill="none" stroke="#c8b66c" stroke-width="1" opacity=".55"/>
+                        <!-- Spreading necrotic blight patch -->
+                        <g class="ct-blight">
+                          <g fill="#c9a94a" opacity=".55"><ellipse cx="200" cy="99" rx="14" ry="9"/><ellipse cx="177" cy="109" rx="10" ry="6.5"/><ellipse cx="172" cy="96" rx="7" ry="5"/></g>
+                          <g fill="#6b3a1e"><path d="M191 97c3-5 12-6 17-2 4 3 1 8-4 9-6 2-15 0-13-7Z"/><path d="M170 109c2-4 9-4 12-1 2 3-2 6-6 6-4 1-7-2-6-5Z"/><path d="M168 95c2-3 7-3 8 0 1 3-7 5-8 0Z"/></g>
+                          <g fill="#3a1a0e" opacity=".75"><ellipse cx="200" cy="99" rx="4.5" ry="2.6"/><ellipse cx="176" cy="110" rx="2.8" ry="1.7"/></g>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
                   <p>Fungal diseases can severely damage potato crops worldwide.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Fungal attack</h4>
-                  <img src="highlight-figures/fungal-attack.jpg" alt="Illustration of fungal growth across plant tissue.">
+                  <div class="note-scene note-scene-problem">
+                    <svg class="scene-svg scene-attack" viewBox="0 0 260 220" role="img" aria-label="Fungal threads entering plant cells and releasing green enzymes">
+                      <defs>
+                        <radialGradient id="fa-backdrop" cx="44%" cy="32%" r="68%">
+                          <stop offset="0%" class="sg-raised" stop-opacity=".8"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="fa-cell-fill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#2c5b34"/>
+                          <stop offset="100%" stop-color="#183520"/>
+                        </linearGradient>
+                        <linearGradient id="fa-cell-deep" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#214629"/>
+                          <stop offset="100%" stop-color="#122818"/>
+                        </linearGradient>
+                        <radialGradient id="fa-breach-glow" cx="50%" cy="36%" r="58%">
+                          <stop offset="0%" stop-color="#c97434" stop-opacity=".72"/>
+                          <stop offset="52%" stop-color="#7c3b1c" stop-opacity=".42"/>
+                          <stop offset="100%" stop-color="#2c5b34" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="fa-hypha" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#ede6dc"/>
+                          <stop offset="55%" stop-color="#c9bfb2"/>
+                          <stop offset="100%" stop-color="#8b8075"/>
+                        </linearGradient>
+                        <linearGradient id="fa-hypha-back" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bdb3a7"/>
+                          <stop offset="100%" stop-color="#6e655c"/>
+                        </linearGradient>
+                        <radialGradient id="fa-enzyme-grad" cx="35%" cy="32%" r="68%">
+                          <stop offset="0%" class="sg-target-hi"/>
+                          <stop offset="58%" class="sg-target"/>
+                          <stop offset="100%" class="sg-target-lo"/>
+                        </radialGradient>
+                      </defs>
+
+                      <rect width="260" height="220" fill="url(#fa-backdrop)"/>
+
+                      <!-- Plant tissue: bottom layer of intact cells -->
+                      <g stroke="#3e7543" stroke-width="2.6" stroke-linejoin="round">
+                        <rect x="-8" y="164" width="60" height="62" rx="14" fill="url(#fa-cell-deep)"/>
+                        <rect x="52" y="164" width="64" height="62" rx="14" fill="url(#fa-cell-deep)"/>
+                        <rect x="116" y="164" width="64" height="62" rx="14" fill="url(#fa-cell-deep)"/>
+                        <rect x="180" y="164" width="64" height="62" rx="14" fill="url(#fa-cell-deep)"/>
+                        <rect x="244" y="164" width="32" height="62" rx="14" fill="url(#fa-cell-deep)"/>
+                      </g>
+
+                      <!-- Plant tissue: upper epidermis cells -->
+                      <g stroke="#569c52" stroke-width="2.8" stroke-linejoin="round">
+                        <rect x="-14" y="108" width="64" height="58" rx="14" fill="url(#fa-cell-fill)"/>
+                        <rect x="50" y="108" width="62" height="58" rx="14" fill="url(#fa-cell-fill)"/>
+                        <!-- Target cell being breached -->
+                        <rect x="112" y="108" width="64" height="58" rx="14" fill="url(#fa-cell-fill)" stroke="#88683e"/>
+                        <rect x="176" y="108" width="62" height="58" rx="14" fill="url(#fa-cell-fill)"/>
+                        <rect x="238" y="108" width="34" height="58" rx="14" fill="url(#fa-cell-fill)"/>
+                      </g>
+
+                      <!-- Subtle intact cell chloroplasts -->
+                      <g fill="#6eb861" opacity=".32">
+                        <ellipse cx="22" cy="136" rx="8" ry="4.5" transform="rotate(-18 22 136)"/>
+                        <ellipse cx="76" cy="144" rx="7.5" ry="4.2" transform="rotate(14 76 144)"/>
+                        <ellipse cx="208" cy="142" rx="8.5" ry="4.5" transform="rotate(-12 208 142)"/>
+                        <ellipse cx="82" cy="194" rx="8" ry="4.5" transform="rotate(-8 82 194)"/>
+                        <ellipse cx="212" cy="192" rx="8" ry="4.5" transform="rotate(15 212 192)"/>
+                      </g>
+
+                      <!-- Breach distress glow & broken upper wall -->
+                      <ellipse class="fa-breach" cx="144" cy="134" rx="42" ry="30" fill="url(#fa-breach-glow)"/>
+                      <path d="M126 108 H160" stroke="#18221b" stroke-width="5.5" stroke-linecap="round"/>
+                      <path d="M121 108 q4 3 6 7 M164 108 q-4 3 -5 7" fill="none" stroke="#c78348" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+
+                      <!-- Back secondary fungal hyphae -->
+                      <g fill="none" stroke="url(#fa-hypha-back)" stroke-linecap="round" stroke-linejoin="round" opacity=".82">
+                        <path d="M52 24 C74 44 106 42 146 56 C178 68 206 60 232 46" stroke-width="6.5"/>
+                        <path d="M158 58 C184 72 204 88 214 104" stroke-width="5.2"/>
+                        <path d="M68 46 C48 64 38 82 32 102" stroke-width="5"/>
+                      </g>
+
+                      <!-- Main invading fungal hypha pushing into plant cell -->
+                      <g class="fa-hypha-main">
+                        <path d="M12 12 C42 26 68 54 96 76 C116 92 134 94 140 112 C144 124 143 136 144 144" fill="none" stroke="#47403a" stroke-width="13.5" stroke-linecap="round"/>
+                        <path d="M12 12 C42 26 68 54 96 76 C116 92 134 94 140 112 C144 124 143 136 144 144" fill="none" stroke="url(#fa-hypha)" stroke-width="10.5" stroke-linecap="round"/>
+                        <path d="M16 12 C44 26 70 52 98 74 C116 88 132 92 138 109" fill="none" stroke="#fffaf2" stroke-width="2.2" stroke-linecap="round" opacity=".48"/>
+                        <!-- Hyphal septa (cell dividers) -->
+                        <path d="M53 38 L47 45 M90 67 L84 75 M126 91 L122 99" stroke="#7d7267" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+                        <!-- Branching surface filament -->
+                        <path d="M98 76 C126 72 152 78 176 92" fill="none" stroke="#47403a" stroke-width="8.5" stroke-linecap="round"/>
+                        <path d="M98 76 C126 72 152 78 176 92" fill="none" stroke="url(#fa-hypha)" stroke-width="6.2" stroke-linecap="round"/>
+                        <!-- Penetration swelling (appressorium / tip) -->
+                        <ellipse cx="143" cy="142" rx="7.2" ry="8.5" fill="url(#fa-hypha)" stroke="#5b5249" stroke-width="1.2"/>
+                      </g>
+
+                      <!-- Released fungal enzymes (green clefted molecules with red active-site notch) -->
+                      <g class="fa-enzymes">
+                        <g class="fa-enz fa-enz-1">
+                          <path d="M108 134 a10 10 0 1 1 2 14 l-6 -6 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="111" cy="141" r="2.6" class="sg-active"/>
+                        </g>
+                        <g class="fa-enz fa-enz-2">
+                          <path d="M126 164 a9.5 9.5 0 1 1 12 -4 l-7 3 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="131" cy="161" r="2.4" class="sg-active"/>
+                        </g>
+                        <g class="fa-enz fa-enz-3">
+                          <path d="M165 152 a10.5 10.5 0 1 1 -4 -13 l2 7 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="163" cy="146" r="2.6" class="sg-active"/>
+                        </g>
+                        <g class="fa-enz fa-enz-4">
+                          <path d="M188 128 a9 9 0 1 1 -10 -7 l5 6 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="183" cy="126" r="2.3" class="sg-active"/>
+                        </g>
+                        <g class="fa-enz fa-enz-5">
+                          <path d="M150 182 a8.5 8.5 0 1 1 11 2 l-6 -4 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="155" cy="182" r="2.2" class="sg-active"/>
+                        </g>
+                        <g class="fa-enz fa-enz-6">
+                          <path d="M84 120 a8 8 0 1 1 9 8 l-5 -5 z" fill="url(#fa-enzyme-grad)"/>
+                          <circle cx="88" cy="123" r="2.1" class="sg-active"/>
+                        </g>
+                      </g>
+                    </svg>
+                  </div>
                   <p>Fungi use enzymes to attack the plant.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Targeted block</h4>
-                  <img src="highlight-figures/complex-clear.webp" alt="Predicted complex of a cyan protein binder and a green CAZyme, with highlights near the active site.">
+                  <div class="note-scene note-scene-problem note-scene-render">
+                    <img src="highlight-figures/complex-clear.webp" alt="Predicted complex of a cyan protein binder and a green CAZyme, with highlights near the active site.">
+                  </div>
                   <p>A designed protein could block those enzymes.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>A protective spray</h4>
-                  <img src="highlight-figures/spray-concept.jpg" alt="Concept illustration of a liquid protein spray misting potato leaves.">
+                  <div class="note-scene note-scene-problem">
+                    <svg class="scene-svg scene-spray" viewBox="0 0 260 220" role="img" aria-label="Fine cyan protective mist settling onto a healthy potato leaf">
+                      <defs>
+                        <radialGradient id="ps-backdrop" cx="24%" cy="22%" r="76%">
+                          <stop offset="0%" class="sg-binder" stop-opacity=".18"/>
+                          <stop offset="48%" class="sg-raised" stop-opacity=".55"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="ps-mist-cone" x1="6%" y1="6%" x2="82%" y2="76%">
+                          <stop offset="0%" class="sg-binder" stop-opacity=".34"/>
+                          <stop offset="48%" class="sg-binder" stop-opacity=".13"/>
+                          <stop offset="100%" class="sg-binder" stop-opacity="0"/>
+                        </linearGradient>
+                        <linearGradient id="ps-leaf-main" x1="12%" y1="18%" x2="90%" y2="86%">
+                          <stop offset="0%" stop-color="#76c25b"/>
+                          <stop offset="48%" stop-color="#418a3f"/>
+                          <stop offset="100%" stop-color="#1e4b25"/>
+                        </linearGradient>
+                        <linearGradient id="ps-leaf-back" x1="15%" y1="15%" x2="85%" y2="85%">
+                          <stop offset="0%" stop-color="#478941"/>
+                          <stop offset="100%" stop-color="#183b1e"/>
+                        </linearGradient>
+                        <radialGradient id="ps-drop" cx="34%" cy="28%" r="70%">
+                          <stop offset="0%" class="sg-binder-hi"/>
+                          <stop offset="56%" class="sg-binder" stop-opacity=".86"/>
+                          <stop offset="100%" class="sg-binder-lo" stop-opacity=".92"/>
+                        </radialGradient>
+                        <linearGradient id="ps-leaf-sheen" x1="15%" y1="15%" x2="80%" y2="65%">
+                          <stop offset="0%" class="sg-binder-hi" stop-opacity=".48"/>
+                          <stop offset="65%" class="sg-binder" stop-opacity=".16"/>
+                          <stop offset="100%" class="sg-binder" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+
+                      <rect width="260" height="220" fill="url(#ps-backdrop)"/>
+
+                      <!-- Fine protective mist plume -->
+                      <path class="ps-plume" d="M-8 -6 L192 78 C216 108 186 156 122 164 L-12 72 Z" fill="url(#ps-mist-cone)"/>
+
+                      <!-- Companion back potato leaflet -->
+                      <g>
+                        <path d="M236 184 C208 182 178 192 158 214 C192 222 226 208 242 186 Z" fill="url(#ps-leaf-back)"/>
+                        <path d="M236 184 C252 156 254 124 236 102 C216 126 216 160 236 184 Z" fill="url(#ps-leaf-back)"/>
+                      </g>
+
+                      <!-- Healthy foreground potato leaf -->
+                      <g class="ps-leaf">
+                        <!-- Stem -->
+                        <path d="M258 206 C238 190 218 176 196 164" fill="none" stroke="#4f9347" stroke-width="5.5" stroke-linecap="round"/>
+                        <!-- Leaf blade -->
+                        <path d="M210 172 C192 118 128 84 56 106 C64 166 132 204 210 172 Z" fill="url(#ps-leaf-main)"/>
+                        <!-- Subtle protective cyan shimmer along sunlit upper blade -->
+                        <path class="ps-sheen" d="M204 168 C187 121 129 90 62 109 C82 132 140 156 204 168 Z" fill="url(#ps-leaf-sheen)"/>
+                        <!-- Midrib and natural veins -->
+                        <path d="M208 171 C166 150 116 129 64 110" fill="none" stroke="#9fdd84" stroke-width="2" stroke-linecap="round" opacity=".68"/>
+                        <g fill="none" stroke="#9fdd84" stroke-width="1.15" stroke-linecap="round" opacity=".42">
+                          <path d="M174 155 C166 136 154 122 138 111"/>
+                          <path d="M144 142 C136 126 122 114 106 107"/>
+                          <path d="M114 129 C106 118 96 111 84 107"/>
+                          <path d="M168 154 C148 164 128 168 108 166"/>
+                          <path d="M138 141 C118 148 98 149 82 144"/>
+                        </g>
+                      </g>
+
+                      <!-- Resting glistening droplets settled on leaf surface -->
+                      <g class="ps-settled">
+                        <!-- Shadow + droplet 1 -->
+                        <ellipse cx="104" cy="123" rx="6.2" ry="3.2" fill="#123018" opacity=".45"/>
+                        <ellipse cx="103" cy="120" rx="6" ry="4.4" fill="url(#ps-drop)"/>
+                        <ellipse cx="101" cy="118.4" rx="2" ry="1.1" transform="rotate(-22 101 118.4)" fill="#fff" opacity=".82"/>
+
+                        <!-- Shadow + droplet 2 -->
+                        <ellipse cx="144" cy="133" rx="7.4" ry="3.8" fill="#123018" opacity=".45"/>
+                        <ellipse cx="143" cy="129.5" rx="7" ry="5.1" fill="url(#ps-drop)"/>
+                        <ellipse cx="140.5" cy="127.6" rx="2.4" ry="1.3" transform="rotate(-20 140.5 127.6)" fill="#fff" opacity=".85"/>
+
+                        <!-- Shadow + droplet 3 -->
+                        <ellipse cx="176" cy="151" rx="5.6" ry="3" fill="#123018" opacity=".42"/>
+                        <ellipse cx="175" cy="148.4" rx="5.2" ry="3.9" fill="url(#ps-drop)"/>
+                        <ellipse cx="173.3" cy="147" rx="1.7" ry="1" transform="rotate(-18 173.3 147)" fill="#fff" opacity=".82"/>
+
+                        <!-- Shadow + droplet 4 -->
+                        <ellipse cx="122" cy="154" rx="4.8" ry="2.6" fill="#123018" opacity=".42"/>
+                        <ellipse cx="121" cy="151.8" rx="4.5" ry="3.4" fill="url(#ps-drop)"/>
+                        <ellipse cx="119.5" cy="150.6" rx="1.5" ry=".9" fill="#fff" opacity=".8"/>
+                      </g>
+
+                      <!-- Fine drifting mist droplets -->
+                      <g class="ps-mist ps-mist-1">
+                        <circle cx="30" cy="34" r="2.2" fill="url(#ps-drop)" opacity=".7"/>
+                        <circle cx="54" cy="28" r="1.7" fill="url(#ps-drop)" opacity=".55"/>
+                        <circle cx="46" cy="52" r="2.8" fill="url(#ps-drop)" opacity=".78"/>
+                        <circle cx="72" cy="44" r="2.1" fill="url(#ps-drop)" opacity=".68"/>
+                        <circle cx="24" cy="64" r="1.8" fill="url(#ps-drop)" opacity=".58"/>
+                        <circle cx="94" cy="56" r="2.6" fill="url(#ps-drop)" opacity=".76"/>
+                      </g>
+                      <g class="ps-mist ps-mist-2">
+                        <circle cx="64" cy="74" r="3.2" fill="url(#ps-drop)" opacity=".88"/>
+                        <circle cx="63" cy="72.8" r="1" fill="#fff" opacity=".75"/>
+                        <circle cx="92" cy="78" r="2.5" fill="url(#ps-drop)" opacity=".8"/>
+                        <circle cx="118" cy="68" r="3" fill="url(#ps-drop)" opacity=".84"/>
+                        <circle cx="117" cy="67" r=".95" fill="#fff" opacity=".75"/>
+                        <circle cx="142" cy="84" r="2.2" fill="url(#ps-drop)" opacity=".72"/>
+                        <circle cx="46" cy="88" r="2" fill="url(#ps-drop)" opacity=".65"/>
+                      </g>
+                      <g class="ps-mist ps-mist-3">
+                        <circle cx="84" cy="96" r="3.4" fill="url(#ps-drop)" opacity=".92"/>
+                        <circle cx="82.8" cy="94.7" r="1.1" fill="#fff" opacity=".82"/>
+                        <circle cx="122" cy="94" r="2.8" fill="url(#ps-drop)" opacity=".85"/>
+                        <circle cx="154" cy="104" r="3.3" fill="url(#ps-drop)" opacity=".9"/>
+                        <circle cx="152.8" cy="102.8" r="1.05" fill="#fff" opacity=".82"/>
+                        <circle cx="176" cy="116" r="2.4" fill="url(#ps-drop)" opacity=".78"/>
+                        <circle cx="64" cy="112" r="2.2" fill="url(#ps-drop)" opacity=".74"/>
+                      </g>
+                    </svg>
+                  </div>
                   <p>One day, it could become a spray that protects the plant.</p>
                 </section>
               </div>
@@ -156,34 +549,214 @@
               <div class="highlight-panels objective-panels">
                 <section class="highlight-panel">
                   <h4>How close can we get?</h4>
-                  <div class="note-visual note-comparison">
-                    <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>Modeled complex</figcaption></figure>
-                    <figure><img src="highlight-figures/active-clear.webp" alt=""><figcaption>Active-site region</figcaption></figure>
+                  <div class="note-scene note-scene-objective note-scene-zoom">
+                    <img class="zoom-whole" src="highlight-figures/complex-clear.webp" alt="Whole predicted complex of a cyan designed protein bound to a green fungal enzyme.">
+                    <div class="zoom-loupe">
+                      <img class="zoom-closeup" src="highlight-figures/active-clear.webp" alt="Close-up of the interface where the cyan designed protein meets the red and yellow active-site region.">
+                    </div>
+                    <svg class="zoom-overlay" viewBox="0 0 300 220" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="ob-zoom-beam" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" class="sg-near" stop-opacity=".2"/>
+                          <stop offset="55%" class="sg-accent" stop-opacity=".11"/>
+                          <stop offset="100%" class="sg-accent" stop-opacity=".03"/>
+                        </linearGradient>
+                        <linearGradient id="ob-zoom-ray" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" class="sg-near" stop-opacity=".85"/>
+                          <stop offset="100%" class="sg-accent" stop-opacity=".72"/>
+                        </linearGradient>
+                      </defs>
+                      <polygon class="ob-zoom-cone" points="70,94 203,47 203,173 70,128" fill="url(#ob-zoom-beam)"/>
+                      <line class="ob-zoom-line" x1="70" y1="94" x2="203" y2="47" stroke="url(#ob-zoom-ray)" stroke-width="1.4" stroke-dasharray="145" stroke-linecap="round"/>
+                      <line class="ob-zoom-line" x1="70" y1="128" x2="203" y2="173" stroke="url(#ob-zoom-ray)" stroke-width="1.4" stroke-dasharray="145" stroke-linecap="round"/>
+                      <g class="ob-zoom-reticle">
+                        <circle cx="76" cy="111" r="18" fill="none" class="sg-stroke-near" stroke-width="1.75"/>
+                        <circle cx="76" cy="111" r="22" fill="none" class="sg-stroke-accent" stroke-width=".9" stroke-dasharray="4 4" opacity=".65"/>
+                      </g>
+                      <circle class="ob-zoom-ring sg-stroke-accent" cx="224" cy="110" r="66" fill="none" stroke-width="2"/>
+                      <path class="ob-zoom-glint" d="M174 74 A62 62 0 0 1 218 48" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".28"/>
+                    </svg>
                   </div>
                   <p>Predict where the two proteins come close.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Engineering better interactions</h4>
-                  <div class="note-visual note-comparison">
-                    <figure><img src="highlight-figures/active-clear.webp" alt=""><figcaption>Predicted interface</figcaption></figure>
-                    <figure>
-                      <svg viewBox="0 0 112 112" aria-hidden="true">
-                        <circle cx="56" cy="56" r="41" fill="#29223c" stroke="#8c77b4" stroke-width="2"/>
-                        <circle cx="56" cy="56" r="29" fill="none" stroke="#ad93d5" stroke-width="2"/>
-                        <circle cx="56" cy="56" r="16" fill="none" stroke="#ad93d5" stroke-width="2"/>
-                        <path d="M56 56L86 26M74 27H85V38" fill="none" stroke="#e5b55f" stroke-width="3" stroke-linecap="round"/>
-                      </svg>
-                      <figcaption>Design goal</figcaption>
-                    </figure>
+                  <div class="note-scene note-scene-objective">
+                    <svg class="scene-svg scene-fit" viewBox="0 0 300 220" role="img" aria-label="Before and after comparison showing a cyan designed protein reshaped to fit closely into a green fungal enzyme pocket">
+                      <defs>
+                        <radialGradient id="ob-fit-spot-l" cx="50%" cy="52%" r="50%">
+                          <stop offset="0%" class="sg-raised" stop-opacity=".68"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="ob-fit-spot-r" cx="50%" cy="54%" r="52%">
+                          <stop offset="0%" class="sg-binder" stop-opacity=".16"/>
+                          <stop offset="52%" class="sg-raised" stop-opacity=".55"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="ob-fit-binder" cx="34%" cy="28%" r="72%">
+                          <stop offset="0%" class="sg-binder-hi"/>
+                          <stop offset="56%" class="sg-binder"/>
+                          <stop offset="100%" class="sg-binder-lo"/>
+                        </radialGradient>
+                        <radialGradient id="ob-fit-target" cx="36%" cy="32%" r="72%">
+                          <stop offset="0%" class="sg-target-hi"/>
+                          <stop offset="56%" class="sg-target"/>
+                          <stop offset="100%" class="sg-target-lo"/>
+                        </radialGradient>
+                        <radialGradient id="ob-fit-glow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" class="sg-near" stop-opacity=".65"/>
+                          <stop offset="55%" class="sg-binder" stop-opacity=".22"/>
+                          <stop offset="100%" class="sg-binder" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+
+                      <!-- Left & right soft stage pools -->
+                      <circle cx="76" cy="112" r="68" fill="url(#ob-fit-spot-l)"/>
+                      <circle cx="224" cy="112" r="72" fill="url(#ob-fit-spot-r)"/>
+                      <path class="ob-fit-arrow sg-stroke-accent" d="m146 102 8 8-8 8" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                      <!-- BEFORE (Left): enzyme with deep pocket + blunt mismatched binder -->
+                      <g class="ob-fit-before">
+                        <!-- Green fungal enzyme with sculpted pocket -->
+                        <path d="M32 132 C32 120 43 118 52 122 C58 125 60 144 71 146 C81 148 84 134 91 134 C97 134 99 144 106 141 C112 138 113 122 120 122 C127 122 130 134 128 149 C125 170 107 184 80 185 C52 186 32 169 32 132 Z" fill="url(#ob-fit-target)"/>
+                        <path d="M40 155 C48 172 68 179 92 177" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".16"/>
+                        <!-- Red active-site residues exposed inside pocket -->
+                        <g class="sg-active">
+                          <circle cx="67" cy="142" r="3.4"/>
+                          <circle cx="77" cy="143" r="3.2"/>
+                          <circle cx="102" cy="138" r="3.1"/>
+                        </g>
+                        <!-- Unmatched cyan binder hovering with clear gap -->
+                        <path d="M40 72 C40 48 58 34 80 34 C103 34 120 49 120 72 C120 92 110 106 94 108 C83 109 74 103 63 105 C49 107 40 93 40 72 Z" fill="url(#ob-fit-binder)" opacity=".88"/>
+                        <path d="M54 50 C66 42 86 41 100 49" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".32"/>
+                        <!-- Subtle empty gap cues + single weak edge contact -->
+                        <path d="M72 112 V132 M94 114 V128" fill="none" class="sg-stroke-subtle" stroke-width="1.2" stroke-dasharray="2.5 3.5" stroke-linecap="round" opacity=".5"/>
+                        <circle cx="52" cy="112" r="2.4" class="sg-near" opacity=".6"/>
+                      </g>
+
+                      <!-- AFTER (Right): identical enzyme + reshaped cyan binder fitting snugly -->
+                      <g class="ob-fit-after">
+                        <!-- Identical green fungal enzyme -->
+                        <path d="M180 132 C180 120 191 118 200 122 C206 125 208 144 219 146 C229 148 232 134 239 134 C245 134 247 144 254 141 C260 138 261 122 268 122 C275 122 278 134 276 149 C273 170 255 184 228 185 C200 186 180 169 180 132 Z" fill="url(#ob-fit-target)"/>
+                        <path d="M188 155 C196 172 216 179 240 177" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".16"/>
+                        <!-- Red active-site residues inside pocket -->
+                        <g class="sg-active">
+                          <circle cx="215" cy="142" r="3.4"/>
+                          <circle cx="225" cy="143" r="3.2"/>
+                          <circle cx="250" cy="138" r="3.1"/>
+                        </g>
+
+                        <!-- Interface contact bloom (appears as binder seats) -->
+                        <ellipse class="ob-fit-seat-glow" cx="230" cy="134" rx="34" ry="16" fill="url(#ob-fit-glow)"/>
+
+                        <!-- Reshaped cyan binder snapping deeply into pocket -->
+                        <g class="ob-fit-binder-new">
+                          <!-- Subtle ghost line of original blunt edge -->
+                          <path d="M196 105 C210 103 224 108 242 107" fill="none" class="sg-stroke-binder" stroke-width="1.1" stroke-dasharray="2.5 3" opacity=".45"/>
+                          <!-- Sculpted complementary binder -->
+                          <path d="M188 72 C188 48 206 34 228 34 C251 34 268 49 268 72 C268 92 264 114 259 128 C256 135 249 136 245 130 C241 124 234 126 230 133 C226 140 216 141 212 132 C208 123 204 115 196 114 C189 113 188 94 188 72 Z" fill="url(#ob-fit-binder)"/>
+                          <path d="M202 50 C214 42 234 41 248 49" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".36"/>
+                          <!-- Yellow close-contact residues right on the complementary fingers -->
+                          <g class="ob-fit-contacts sg-near">
+                            <circle cx="216" cy="135" r="3.2"/>
+                            <circle cx="225" cy="136" r="3.1"/>
+                            <circle cx="241" cy="127" r="2.8"/>
+                            <circle cx="251" cy="132" r="3"/>
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
                   </div>
                   <p>Change the designed protein so it might fit better.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>One binder, multiple targets</h4>
-                  <div class="note-visual note-targets">
-                    <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>One binder</figcaption></figure>
-                    <span class="note-arrow" aria-hidden="true">→</span>
-                    <div class="note-labels"><span>Target A</span><span>Target B</span><span>Target C</span></div>
+                  <div class="note-scene note-scene-objective">
+                    <svg class="scene-svg scene-multi" viewBox="0 0 300 220" role="img" aria-label="One cyan designed protein connecting to three differently shaped green fungal enzymes that share a matching pocket">
+                      <defs>
+                        <radialGradient id="ob-m-glow" cx="26%" cy="50%" r="54%">
+                          <stop offset="0%" class="sg-binder" stop-opacity=".18"/>
+                          <stop offset="56%" class="sg-raised" stop-opacity=".46"/>
+                          <stop offset="100%" class="sg-bg" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="ob-m-binder" cx="34%" cy="30%" r="72%">
+                          <stop offset="0%" class="sg-binder-hi"/>
+                          <stop offset="55%" class="sg-binder"/>
+                          <stop offset="100%" class="sg-binder-lo"/>
+                        </radialGradient>
+                        <radialGradient id="ob-m-t1" cx="62%" cy="30%" r="72%">
+                          <stop offset="0%" class="sg-target-bright"/>
+                          <stop offset="56%" class="sg-target"/>
+                          <stop offset="100%" class="sg-target-lo"/>
+                        </radialGradient>
+                        <radialGradient id="ob-m-t2" cx="60%" cy="32%" r="72%">
+                          <stop offset="0%" class="sg-target-hi"/>
+                          <stop offset="56%" class="sg-target"/>
+                          <stop offset="100%" class="sg-target-deep"/>
+                        </radialGradient>
+                        <radialGradient id="ob-m-t3" cx="64%" cy="36%" r="72%">
+                          <stop offset="0%" class="sg-target-olive"/>
+                          <stop offset="58%" class="sg-target"/>
+                          <stop offset="100%" class="sg-target-lo"/>
+                        </radialGradient>
+                        <linearGradient id="ob-m-ray" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" class="sg-binder" stop-opacity=".92"/>
+                          <stop offset="100%" class="sg-accent" stop-opacity=".68"/>
+                        </linearGradient>
+                      </defs>
+
+                      <rect width="300" height="220" fill="url(#ob-m-glow)"/>
+
+                      <!-- Connecting fan trajectories from the single binder to all three pockets -->
+                      <g fill="none" stroke="url(#ob-m-ray)" stroke-width="1.8" stroke-linecap="round">
+                        <path class="ob-m-path ob-m-path-1" d="M116 102 C142 94 152 48 188 46" pathLength="1"/>
+                        <path class="ob-m-path ob-m-path-2" d="M118 110 C144 107 160 113 186 110" pathLength="1"/>
+                        <path class="ob-m-path ob-m-path-3" d="M116 118 C142 126 152 172 188 174" pathLength="1"/>
+                      </g>
+
+                      <!-- ONE designed cyan protein with a distinctive right-facing key ridge -->
+                      <g class="ob-m-binder-g">
+                        <path d="M22 108 C22 76 44 58 72 60 C89 61 98 72 98 85 C98 92 114 93 114 103 C114 110 104 112 104 117 C104 122 113 124 111 131 C108 139 96 138 94 146 C90 157 76 161 60 159 C36 156 22 137 22 108 Z" fill="url(#ob-m-binder)"/>
+                        <path d="M36 86 C45 72 64 67 80 71" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".35"/>
+                        <path d="M40 132 C48 144 64 150 80 148" fill="none" stroke="#002b2c" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+                        <!-- Yellow contact residues on the binding ridge -->
+                        <g class="sg-near">
+                          <circle cx="109" cy="103" r="3.1"/>
+                          <circle cx="102" cy="116" r="2.7"/>
+                          <circle cx="106" cy="128" r="2.9"/>
+                        </g>
+                      </g>
+
+                      <!-- Target 1 (Top): compact upright rounded fungus enzyme with matching left pocket -->
+                      <g class="ob-m-target ob-m-target-1">
+                        <path d="M196 24 C205 16 232 14 248 24 C264 34 264 58 248 68 C234 76 206 75 196 66 C191 61 200 58 202 53 C203 49 193 47 193 40 C193 33 202 32 196 24 Z" fill="url(#ob-m-t1)"/>
+                        <path d="M214 24 C228 21 242 25 250 34" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".22"/>
+                        <g class="ob-m-active sg-active">
+                          <circle cx="199" cy="39" r="2.7"/>
+                          <circle cx="204" cy="52" r="2.5"/>
+                        </g>
+                      </g>
+
+                      <!-- Target 2 (Middle): wide double-lobed fungus enzyme with matching left pocket -->
+                      <g class="ob-m-target ob-m-target-2">
+                        <path d="M194 90 C206 81 226 85 240 81 C256 77 278 86 280 106 C282 126 266 138 246 135 C231 133 214 140 198 132 C192 128 200 123 201 118 C202 113 192 111 192 104 C192 97 201 95 194 90 Z" fill="url(#ob-m-t2)"/>
+                        <path d="M242 88 C256 86 268 92 273 102" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".2"/>
+                        <g class="ob-m-active sg-active">
+                          <circle cx="198" cy="103" r="2.8"/>
+                          <circle cx="203" cy="117" r="2.6"/>
+                        </g>
+                      </g>
+
+                      <!-- Target 3 (Bottom): asymmetric swept crescent fungus enzyme with matching left pocket -->
+                      <g class="ob-m-target ob-m-target-3">
+                        <path d="M198 152 C214 144 240 148 258 160 C271 169 276 186 264 196 C250 207 224 202 204 196 C195 193 198 187 202 182 C204 178 193 175 193 168 C193 161 203 159 198 152 Z" fill="url(#ob-m-t3)"/>
+                        <path d="M216 154 C234 154 250 160 260 170" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".2"/>
+                        <g class="ob-m-active sg-active">
+                          <circle cx="199" cy="167" r="2.7"/>
+                          <circle cx="204" cy="181" r="2.5"/>
+                        </g>
+                      </g>
+                    </svg>
                   </div>
                   <p>Look for one design that works on several fungi.</p>
                 </section>
