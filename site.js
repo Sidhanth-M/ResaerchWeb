@@ -243,14 +243,22 @@
 })();
 
 (() => {
-  const list = document.querySelector('.award-list');
-  const trophy = document.querySelector('.award-art');
+  const layout = document.querySelector('.award-layout');
+  const list = layout?.querySelector('.award-list');
+  const trophy = layout?.querySelector('.award-art');
+  if (!layout || !list || !trophy) return;
   for (const [index, award] of [...list.children].entries()) award.style.setProperty('--award-index', index);
-  list.classList.add('will-reveal');
-  new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
-    list.classList.add('is-visible');
-    observer.disconnect();
-  }, { threshold: .2 }).observe(list);
-  new IntersectionObserver(([entry]) => trophy.classList.toggle('is-visible', entry.isIntersecting)).observe(trophy);
+  layout.classList.add('will-reveal');
+  const reveal = () => layout.classList.add('is-revealed');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      reveal();
+      observer.disconnect();
+    }, { threshold: .15 }).observe(list);
+    new IntersectionObserver(([entry]) => trophy.classList.toggle('is-visible', entry.isIntersecting)).observe(trophy);
+  } else {
+    reveal();
+    trophy.classList.add('is-visible');
+  }
 })();
