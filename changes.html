@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>What changed</title>
+  <link rel="icon" href="conference-logos/msu.png">
+  <link rel="stylesheet" href="style.css?v=changes">
+  <script src="preview.js?v=changes" defer></script>
+  <!-- Preview only. Delete this page before merging. -->
+  <style>
+    main { padding-block: 3.5rem 7rem; line-height: 1.5; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+    h2 { margin: 3.5rem 0 1rem; font-size: 1.7rem; font-weight: 600; letter-spacing: -.025em; }
+    .lead { max-width: 42rem; margin: 1rem 0 0; color: var(--subtle); }
+    ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+    ol li { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+    ol li::before { counter-increment: q; content: counter(q); color: var(--accent); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .85rem 1.25rem .85rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    thead th { color: var(--muted); font-size: .9rem; font-weight: 500; }
+    tbody th { width: 13rem; font-weight: 600; }
+    .wording td { width: 40%; }
+    .wording td:nth-of-type(1) { color: var(--muted); }
+    @media (max-width: 48rem) {
+      .shell { width: calc(100% - 2.5rem); }
+      thead { position: absolute; clip-path: inset(50%); }
+      tr { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+      tbody th, tbody td, .wording td { display: block; width: auto; padding: .2rem 0; border: 0; }
+      .wording td::before { content: attr(data-label) ': '; color: var(--accent); font-weight: 600; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <h1>What changed</h1>
+    <p class="lead">Your real site hasn't changed. This is a preview, and nothing goes live until you approve it. Start with the questions, then check the wording.</p>
+
+    <h2>Questions for you</h2>
+    <ol>
+      <li>Purple or green? Use the switch at the bottom right to compare them.</li>
+      <li>Is "Design on a computer" the stage you're at now?</li>
+      <li>Is your lab okay with the protein model and results being public?</li>
+      <li>Do you have a sharper photo for the Neighborhood Poster story?</li>
+      <li>"Read more" on that story opens a general MSU page. Do you have the link to the real announcement?</li>
+    </ol>
+
+    <h2>Wording to check</h2>
+    <table class="wording">
+      <thead><tr><th scope="col">Where</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Under your intro</th><td data-label="Before">Woldring Lab at Michigan State University</td><td data-label="Now">Chemical engineering student, Woldring Lab, Michigan State University</td></tr>
+        <tr><th scope="row">Protein labels</th><td data-label="Before">Binder<br>Target CAZyme<br>Interacting sites</td><td data-label="Now">Designed protein<br>Fungal enzyme<br>Where they meet</td></tr>
+        <tr><th scope="row">Line under the protein</th><td data-label="Before">Binder with <i>F. oxysporum</i> CAZyme</td><td data-label="Now">A computer prediction from my project<br>(<i>F. oxysporum</i> is now under the info button)</td></tr>
+        <tr><th scope="row">Problem: fungal attack</th><td data-label="Before">Many fungal pathogens use carbohydrate-active enzymes (CAZymes) during infection.</td><td data-label="Now">Fungi use enzymes to attack the plant.</td></tr>
+        <tr><th scope="row">Problem: targeted block</th><td data-label="Before">The project tests whether one engineered protein binder can block CAZyme activity across several fungal pathogens.</td><td data-label="Now">A designed protein could block those enzymes.</td></tr>
+        <tr><th scope="row">Problem: spray</th><td data-label="Before">Sprayable biofungicide: If the binder proves effective, a long-term goal is to develop it into a spray that protects potato plants.</td><td data-label="Now">A protective spray: One day, it could become a spray that protects the plant.</td></tr>
+        <tr><th scope="row">Problem: last line</th><td data-label="Before">The goal is to find one binder that works against CAZymes from several potato pathogens, then see whether it can protect crops as a spray.</td><td data-label="Now">Removed</td></tr>
+        <tr><th scope="row">Goal: how close can we get</th><td data-label="Before">Identify binder residues within 5 Å of the CAZyme’s active site in the predicted structure.</td><td data-label="Now">Predict where the two proteins come close.</td></tr>
+        <tr><th scope="row">Goal: better interactions</th><td data-label="Before">Explore whether changes to a binder could improve interactions near the enzyme’s active site.</td><td data-label="Now">Change the designed protein so it might fit better.</td></tr>
+        <tr><th scope="row">Goal: multiple targets</th><td data-label="Before">Identify one binder that could interact favorably with CAZymes from several fungi.</td><td data-label="Now">Look for one design that works on several fungi.</td></tr>
+        <tr><th scope="row">Goal: picture labels</th><td data-label="Before">Modeled complex, Active-site region, Predicted interface, Design goal, One binder, Target A, B and C</td><td data-label="Now">Removed</td></tr>
+        <tr><th scope="row">Method step 1</th><td data-label="Before">Use published research and sequence comparisons to narrow the list of fungal CAZymes.</td><td data-label="Now">Choose which fungal enzymes to go after.</td></tr>
+        <tr><th scope="row">Method step 2</th><td data-label="Before">Use AlphaFold 3 to predict how 100 existing binder designs might interact with seven CAZymes.</td><td data-label="Now">Use AlphaFold 3, an AI tool, to predict how 100 designs fit 7 enzymes.</td></tr>
+        <tr><th scope="row">Method step 3</th><td data-label="Before">Analyze &amp; screen: Compare interface confidence (ipTM), similarity to a reference structure (RMSD), and distance to the active site. Heat maps and PyMOL overlays help shortlist candidates.</td><td data-label="Now">Compare the results: Keep the designs that look like the best fit.</td></tr>
+        <tr><th scope="row">Method step 4</th><td data-label="Before">Explore alternative binder designs with RFdiffusion3. Shortlisted candidates can then move to lab testing.</td><td data-label="Now">Try new versions of the best ones. The strongest can move to lab testing.</td></tr>
+        <tr><th scope="row">Progress strip</th><td data-label="Before">Not on the old site</td><td data-label="Now">Design on a computer (Now)<br>Test in the lab<br>Protect potato plants</td></tr>
+        <tr><th scope="row">GGS Day theme</th><td data-label="Before">Genetics in the Age of AI</td><td data-label="Now">AI in the Age of Genetics (matches the GGS LinkedIn post)</td></tr>
+        <tr><th scope="row">Awards: GGS Day</th><td data-label="Before">First place, research poster presentation at GGS Day 2026</td><td data-label="Now">First place, poster presentation<br>GGS Day 2026</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Design changes</h2>
+    <table>
+      <thead><tr><th scope="col">Section</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First screen</th><td>The headline is bigger and in a new font. Your intro sentence shows now, and the rings around the protein are gone.</td></tr>
+        <tr><th scope="row">Protein</th><td>There's a new Zoom in button that goes to where the two proteins meet. The copy behind the page is fainter.</td></tr>
+        <tr><th scope="row">Whole page</th><td>The boxes around most sections and the small labels above the titles are gone. The icons match.</td></tr>
+        <tr><th scope="row">Research cards</th><td>The pictures are bigger, and a plus button replaces "Click to expand".</td></tr>
+        <tr><th scope="row">Research notes</th><td>Most of the pictures are redrawn in one style. The method steps follow a glowing path that changes color.</td></tr>
+        <tr><th scope="row">Progress strip</th><td>This is new. It shows where the project is now and what comes next.</td></tr>
+        <tr><th scope="row">Conference timeline</th><td>The line and dots are brighter.</td></tr>
+        <tr><th scope="row">Featured In</th><td>All 3 stories have the same layout, with a bar you can click to switch.</td></tr>
+        <tr><th scope="row">Awards</th><td>The full list shows without clicking, and the awards come in one by one as you scroll. The trophy is bigger.</td></tr>
+        <tr><th scope="row">Phone</th><td>The "Structure" menu link and the "Swipe sideways to rotate" hint are gone.</td></tr>
+        <tr><th scope="row">Sharing</th><td>The browser tab has a new title. Links to the site will show a picture once this is on your real site.</td></tr>
+        <tr><th scope="row">Speed</th><td>The research pictures went from about 2.1 MB to 0.4 MB.</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

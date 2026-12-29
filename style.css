@@ -2023,5 +2023,5 @@ nav a { font-weight: 500; }
 }
 [data-theme='msu'] :is(.award-art, .hero-star) { filter: hue-rotate(-118deg) saturate(.75); }
 .theme-preview { position: fixed; z-index: 20; right: 1rem; bottom: 1rem; display: flex; padding: .25rem; border-radius: 2rem; background: #fff; box-shadow: 0 .4rem 1.6rem #000a; }
-.theme-preview button { padding: .5rem 1rem; border: 0; border-radius: 2rem; background: none; color: #222; font-weight: 600; font-size: .9rem; }
+.theme-preview :is(button, a) { white-space: nowrap; text-decoration: none; padding: .5rem 1rem; border: 0; border-radius: 2rem; background: none; color: #222; font-weight: 600; font-size: .9rem; }
 .theme-preview button[aria-pressed='true'] { background: #1b1b1f; color: #fff; }

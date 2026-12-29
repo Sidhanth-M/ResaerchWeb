@@ -5,12 +5,13 @@
   box.className = 'theme-preview';
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', 'Preview colors');
-  box.innerHTML = '<button type="button" data-value="">Purple</button><button type="button" data-value="msu">Green</button>';
+  box.innerHTML = '<button type="button" data-value="">Purple</button><button type="button" data-value="msu">Green</button>' +
+    (location.pathname.endsWith('/changes.html') ? '<a href="index.html">Back to site</a>' : '<a href="changes.html">What changed</a>');
   function set(theme) {
     if (theme) root.dataset.theme = theme;
     else delete root.dataset.theme;
     try { localStorage.setItem('preview-theme', theme); } catch {}
-    for (const button of box.children) button.setAttribute('aria-pressed', String(button.dataset.value === theme));
+    for (const button of box.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.value === theme));
   }
   box.addEventListener('click', event => {
     const button = event.target.closest('button');
