@@ -179,6 +179,7 @@
   let height = 0;
   let camera;
   let drag = null;
+  const lens = { zoom: 1, dim: 0, focus: 0 };
 
   function project(point, view, out) {
     const perspective = view.scale / (1 - dot(point, view.depth) / (radius * 4.6));
@@ -349,9 +350,17 @@
       scale: Math.min(width * (desktop ? .46 : .45), height * (desktop ? .575 : small ? .50 : .51)) / radius,
       ...viewRotation(yaw, pitch),
     };
+    camera.scale *= lens.zoom;
+    camera.dim = lens.dim;
+    if (lens.focus) {
+      project(interfaceCenter, camera, projectedInterface);
+      camera.originX += (width / 2 - projectedInterface[0]) * lens.focus;
+      camera.originY += (height * .42 - projectedInterface[1]) * lens.focus;
+    }
     if (paintGpu) paintGpu(camera);
     else paintCanvas(camera, ratio);
-    if (!callouts.hidden) positionCallouts();
+    callouts.hidden = false;
+    positionCallouts();
 
     if (ambientContext && !watermarkReady && !animatedWatermark?.isConnected) {
       const size = Math.min(canvas.width, canvas.height);
@@ -418,13 +427,6 @@
   document.addEventListener('visibilitychange', syncWatermark);
   canvas.addEventListener('proteinrestored', requestDraw);
 
-  canvas.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'touch' || !camera) return;
-    positionCallouts();
-    callouts.hidden = false;
-  });
-  canvas.addEventListener('pointerleave', () => { callouts.hidden = true; });
-
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0 || drag) return;
     canvas.setPointerCapture(event.pointerId);
@@ -470,4 +472,43 @@
   }).observe(canvas);
   setSpinning(spinning);
   syncWatermark();
+
+  // Camera moves used by guide.js.
+  let move = 0;
+  function setView(view) {
+    if ('yaw' in view) yaw = view.yaw;
+    if ('pitch' in view) pitch = view.pitch;
+    for (const key of ['zoom', 'dim', 'focus']) if (key in view) lens[key] = view[key];
+    draw();
+  }
+  window.proteinView = {
+    set: setView,
+    spin: setSpinning,
+    isSpinning: () => spinning,
+    animateTo(goal, duration) {
+      const id = ++move;
+      const from = { yaw, pitch, ...lens };
+      const target = { ...goal };
+      if ('yaw' in target) {
+        const turn = target.yaw - from.yaw;
+        target.yaw = from.yaw + Math.atan2(Math.sin(turn), Math.cos(turn));
+      }
+      if (motionPreference.matches) {
+        setView(target);
+        return Promise.resolve();
+      }
+      const start = performance.now();
+      return new Promise(resolve => {
+        function step(now) {
+          if (id !== move) return resolve();
+          const progress = Math.min(1, Math.max(0, (now - start) / duration));
+          const eased = 1 - (1 - progress) ** 3;
+          setView(Object.fromEntries(Object.entries(target).map(([key, value]) => [key, from[key] + (value - from[key]) * eased])));
+          if (progress < 1) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
+    },
+  };
 })();

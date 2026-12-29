@@ -9,6 +9,7 @@ function createProteinRenderer(canvas, getMesh, radius, { antialias = true } = {
     uniform mat3 uRotation;
     uniform vec4 uView;
     uniform float uRadius;
+    uniform float uDim;
     varying vec3 vColor;
 
     void main() {
@@ -20,6 +21,8 @@ function createProteinRenderer(canvas, getMesh, radius, { antialias = true } = {
       vColor = dot(aNormal, aNormal) > 0.0
         ? clamp(aColor * (0.43 + light * 0.78) + pow(light, 4.0) * 0.22, 0.0, 1.0)
         : aColor;
+      // Darken the ribbons, but not the highlighted sticks, when the view is zoomed in.
+      if (dot(aNormal, aNormal) > 0.0) vColor *= 1.0 - 0.8 * uDim;
     }
   `;
   const fragmentSource = `
@@ -55,9 +58,11 @@ function createProteinRenderer(canvas, getMesh, radius, { antialias = true } = {
     gl.clearColor(0, 0, 0, 0);
     gl.uniform1f(gl.getUniformLocation(program, 'uRadius'), radius);
     const rotationUniform = gl.getUniformLocation(program, 'uRotation');
+    const dimUniform = gl.getUniformLocation(program, 'uDim');
     const viewUniform = gl.getUniformLocation(program, 'uView');
 
-    return ({ across, down, depth, originX, originY, width, height, scale }) => {
+    return ({ across, down, depth, originX, originY, width, height, scale, dim = 0 }) => {
+      gl.uniform1f(dimUniform, dim);
       for (let i = 0; i < 3; i++) {
         rotation[i * 3] = across[i];
         rotation[i * 3 + 1] = down[i];

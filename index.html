@@ -5,19 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="I study how plants detect threats and design proteins that could help protect crops from disease.">
-  <meta property="og:title" content="Anish Pravin Jadhav">
+  <meta property="og:title" content="Anish Pravin Jadhav | Protein engineering research">
+  <meta property="og:image" content="https://anishpravinjadhav.github.io/ResaerchWeb/share-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:description" content="I study how plants detect threats and design proteins that could help protect crops from disease.">
-  <meta name="theme-color" content="#0c0913">
-  <title>Anish Pravin Jadhav</title>
-  <link rel="stylesheet" href="style.css?v=national-conferences">
-  <script src="binder-complex.js" defer></script>
-  <script src="protein-renderer.js" defer></script>
-  <script src="protein.js?v=inline-notes" defer></script>
+  <meta name="theme-color" content="#05120e">
+  <title>Anish Pravin Jadhav | Protein engineering research</title>
+  <link rel="icon" href="conference-logos/msu.png">
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=redesign">
+  <script src="binder-complex.js?v=redesign" defer></script>
+  <script src="protein-renderer.js?v=redesign" defer></script>
+  <script src="protein.js?v=redesign" defer></script>
   <script src="hero-stars.js" defer></script>
   <script src="award-wireframe.js?v=still-center" defer></script>
-  <script src="site.js?v=note-controls" defer></script>
+  <script src="site.js?v=redesign" defer></script>
+  <script src="guide.js" defer></script>
+  <!-- Remove preview.js before merging. It only adds the color switch. -->
+  <script src="preview.js" defer></script>
 </head>
 <body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><path d="M12 11v6M12 7v.01"/><circle cx="12" cy="12" r="9"/></symbol>
+  </svg>
   <canvas id="ambient-protein" aria-hidden="true"></canvas>
   <a class="skip-link" href="#notes">Skip to current research</a>
   <header class="topbar">
@@ -50,10 +64,9 @@
       </div>
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow desktop-kicker">Research focus</p>
-          <h1 id="hero-title"><span class="mobile-title-prefix">Research focus: </span>Engineering proteins to <em>help plants fight back</em></h1>
-          <p class="intro desktop-affiliation">Woldring Lab at Michigan State University</p>
-          <p class="intro mobile-intro">I study how plants detect threats and design proteins that could help protect crops from disease.</p>
+          <h1 id="hero-title">Engineering proteins to help plants fight back</h1>
+          <p class="intro">I study how plants detect threats and design proteins that could help protect crops from disease.</p>
+          <p class="affiliation">Chemical engineering student, Woldring Lab, Michigan State University</p>
           <a class="primary-button" href="#notes">Explore current research</a>
         </div>
 
@@ -73,21 +86,23 @@
                 <path id="target-arrow" class="callout-pointer chain-arrow" marker-end="url(#interaction-arrowhead)" />
                 <path id="interaction-arrow" class="callout-pointer" marker-end="url(#interaction-arrowhead)" />
               </svg>
-              <span class="structure-label label-binder">Binder</span>
-              <span class="structure-label label-target">Target CAZyme</span>
-              <span class="structure-label label-interaction">Interacting sites</span>
+              <span class="structure-label label-binder">Designed protein</span>
+              <span class="structure-label label-target">Fungal enzyme</span>
+              <span class="structure-label label-interaction">Where they meet</span>
             </div>
+            <p class="zoom-note" role="status"></p>
           </div>
           <figcaption class="specimen-caption">
-            <div id="structure-name">Binder with <i>F. oxysporum</i> CAZyme</div>
+            <div id="structure-name">A computer prediction from my project</div>
             <div class="specimen-actions">
+              <button type="button" class="specimen-button zoom-button" id="zoom" aria-pressed="false">Zoom in</button>
               <button type="button" class="specimen-button motion" id="motion" aria-label="Pause rotation" title="Pause rotation"><span aria-hidden="true"></span></button>
               <div class="structure-info">
-                <button type="button" class="specimen-button info-button" aria-label="Structure details" aria-expanded="false" aria-controls="structure-details"><span aria-hidden="true">i</span></button>
+                <button type="button" class="specimen-button info-button" aria-label="Structure details" aria-expanded="false" aria-controls="structure-details"><svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg></button>
                 <div id="structure-details" class="structure-details" hidden>
                   <ul class="structure-legend" aria-label="Structure colors">
                     <li class="legend-binder">Binder 98</li>
-                    <li class="legend-target">Target CAZyme</li>
+                    <li class="legend-target"><span>Target CAZyme from <i>F. oxysporum</i></span></li>
                     <li class="legend-active">Target active-site residues (sticks)</li>
                     <li class="legend-near">Binder residues near the target site</li>
                   </ul>
@@ -104,60 +119,60 @@
     <section class="journal shell" id="notes" aria-labelledby="notes-title">
       <div class="research-overview">
         <header class="research-overview-header">
-          <p>Protein engineering</p>
           <h2 id="notes-title">Current Research</h2>
         </header>
         <div class="post-grid">
           <article class="post-card highlight-card">
-            <p class="post-meta">01 / The problem</p>
             <h3><a href="#cazyme-binders" data-post="cazyme-binders">What is the problem, and why does it matter?</a></h3>
-            <img class="highlight-cover" src="highlight-figures/problem.png" alt="" loading="lazy">
-            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <img class="highlight-cover" src="highlight-figures/problem.webp" alt="" loading="lazy">
+            <span class="card-open"><svg class="icon" aria-hidden="true"><use href="#icon-open"/></svg></span>
             <template class="post-content">
               <div class="highlight-panels problem-panels">
                 <section class="highlight-panel">
-                  <h4>1. The crop threat</h4>
+                  <h4>The crop threat</h4>
                   <img src="highlight-figures/crop-threat.jpg" alt="Potato plant with a diseased leaf, with tubers visible below the soil.">
                   <p>Fungal diseases can severely damage potato crops worldwide.</p>
                 </section>
                 <section class="highlight-panel">
-                  <h4>2. Fungal attack</h4>
+                  <h4>Fungal attack</h4>
                   <img src="highlight-figures/fungal-attack.jpg" alt="Illustration of fungal growth across plant tissue.">
-                  <p>Many fungal pathogens use carbohydrate-active enzymes (CAZymes) during infection.</p>
+                  <p>Fungi use enzymes to attack the plant.</p>
+                  <p class="detail">Many fungal pathogens use carbohydrate-active enzymes (CAZymes) during infection.</p>
                 </section>
                 <section class="highlight-panel">
-                  <h4>3. Targeted block</h4>
-                  <img src="highlight-figures/complex-clear.png" alt="Predicted complex of a cyan protein binder and a green CAZyme, with highlights near the active site.">
-                  <p>The project tests whether one engineered protein binder can block CAZyme activity across several fungal pathogens.</p>
+                  <h4>Targeted block</h4>
+                  <img src="highlight-figures/complex-clear.webp" alt="Predicted complex of a cyan protein binder and a green CAZyme, with highlights near the active site.">
+                  <p>A designed protein could block those enzymes.</p>
+                  <p class="detail">The project asks whether one engineered binder can block CAZyme activity across several fungal pathogens. So far this is predicted by computer.</p>
                 </section>
                 <section class="highlight-panel">
-                  <h4>4. Sprayable biofungicide</h4>
+                  <h4>A protective spray</h4>
                   <img src="highlight-figures/spray-concept.jpg" alt="Concept illustration of a liquid protein spray misting potato leaves.">
-                  <p>If the binder proves effective, a long-term goal is to develop it into a spray that protects potato plants.</p>
+                  <p>One day, it could become a spray that protects the plant.</p>
+                  <p class="detail">If the binder proves effective, a long-term goal is to develop it into a spray that protects potato plants.</p>
                 </section>
               </div>
-              <p class="highlight-summary">The goal is to find one binder that works against CAZymes from several potato pathogens, then see whether it can protect crops as a spray.</p>
             </template>
           </article>
           <article class="post-card highlight-card">
-            <p class="post-meta">02 / Research objective</p>
             <h3><a href="#research-objective" data-post="research-objective">What am I trying to achieve?</a></h3>
-            <img class="highlight-cover" src="highlight-figures/objective.png" alt="" loading="lazy">
-            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <img class="highlight-cover highlight-model" src="highlight-figures/complex-clear.webp" alt="" loading="lazy">
+            <span class="card-open"><svg class="icon" aria-hidden="true"><use href="#icon-open"/></svg></span>
             <template class="post-content">
               <div class="highlight-panels objective-panels">
                 <section class="highlight-panel">
                   <h4>How close can we get?</h4>
                   <div class="note-visual note-comparison">
-                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>Modeled complex</figcaption></figure>
-                    <figure><img src="highlight-figures/active-clear.png" alt=""><figcaption>Active-site region</figcaption></figure>
+                    <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>Modeled complex</figcaption></figure>
+                    <figure><img src="highlight-figures/active-clear.webp" alt=""><figcaption>Active-site region</figcaption></figure>
                   </div>
-                  <p>Identify binder residues within 5 Å of the CAZyme’s active site in the predicted structure.</p>
+                  <p>Find where the two proteins touch.</p>
+                  <p class="detail">Identify binder residues within 5 Å of the CAZyme’s active site in the predicted structure.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Engineering better interactions</h4>
                   <div class="note-visual note-comparison">
-                    <figure><img src="highlight-figures/active-clear.png" alt=""><figcaption>Predicted interface</figcaption></figure>
+                    <figure><img src="highlight-figures/active-clear.webp" alt=""><figcaption>Predicted interface</figcaption></figure>
                     <figure>
                       <svg viewBox="0 0 112 112" aria-hidden="true">
                         <circle cx="56" cy="56" r="41" fill="#29223c" stroke="#8c77b4" stroke-width="2"/>
@@ -168,31 +183,32 @@
                       <figcaption>Design goal</figcaption>
                     </figure>
                   </div>
-                  <p>Explore whether changes to a binder could improve interactions near the enzyme’s active site.</p>
+                  <p>Change the designed protein so it might fit better.</p>
+                  <p class="detail">Explore whether changes to a binder could improve interactions near the enzyme’s active site.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>One binder, multiple targets</h4>
                   <div class="note-visual note-targets">
-                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>One binder</figcaption></figure>
+                    <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>One binder</figcaption></figure>
                     <span class="note-arrow" aria-hidden="true">→</span>
                     <div class="note-labels"><span>Target A</span><span>Target B</span><span>Target C</span></div>
                   </div>
-                  <p>Identify one binder that could interact favorably with CAZymes from several fungi.</p>
+                  <p>Look for one design that works on several fungi.</p>
+                  <p class="detail">Identify one binder that could interact favorably with CAZymes from several fungi.</p>
                 </section>
               </div>
             </template>
           </article>
           <article class="post-card highlight-card">
-            <p class="post-meta">03 / Methodology</p>
             <h3><a href="#research-methodology" data-post="research-methodology">What specifically am I doing to achieve it?</a></h3>
             <img class="highlight-cover highlight-workflow" src="highlight-figures/workflow.svg" alt="Target, complex, evaluation, then refinement." width="320" height="228" loading="lazy">
-            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <span class="card-open"><svg class="icon" aria-hidden="true"><use href="#icon-open"/></svg></span>
             <template class="post-content">
               <div class="highlight-panels method-panels">
                 <section class="highlight-panel">
                   <h4>Identify targets</h4>
                   <div class="note-visual note-comparison note-identify">
-                    <figure><img src="highlight-figures/enzyme-clear.png" alt=""><figcaption>Target CAZyme</figcaption></figure>
+                    <figure><img src="highlight-figures/enzyme-clear.webp" alt=""><figcaption>Target CAZyme</figcaption></figure>
                     <figure>
                       <svg viewBox="0 0 140 100" aria-hidden="true">
                         <defs><pattern id="sequence-blocks" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H8V12H0Z" fill="#66a7bb"/><path d="M9 0H14V12H9Z" fill="#ad86ba"/><path d="M15 0H19V12H15Z" fill="#80a85d"/></pattern></defs>
@@ -201,15 +217,17 @@
                       <figcaption>Sequence comparison</figcaption>
                     </figure>
                   </div>
-                  <p>Use published research and sequence comparisons to narrow the list of fungal CAZymes.</p>
+                  <p>Choose which fungal enzymes to go after.</p>
+                  <p class="detail">Use published research and sequence comparisons to narrow the list of fungal CAZymes.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Predict interactions</h4>
-                  <img src="highlight-figures/complex-clear.png" alt="A predicted binder–enzyme complex.">
-                  <p>Use AlphaFold 3 to predict how 100 existing binder designs might interact with seven CAZymes.</p>
+                  <img src="highlight-figures/complex-clear.webp" alt="A predicted binder–enzyme complex.">
+                  <p>Use AI to predict how each design fits each enzyme.</p>
+                  <p class="detail">Use AlphaFold 3 to predict how 100 existing binder designs might interact with seven CAZymes.</p>
                 </section>
                 <section class="highlight-panel">
-                  <h4>Analyze &amp; screen</h4>
+                  <h4>Compare the results</h4>
                   <div class="note-visual note-comparison">
                     <figure>
                       <svg viewBox="0 0 112 112" aria-hidden="true">
@@ -220,9 +238,10 @@
                       </svg>
                       <figcaption>Heat-map schematic</figcaption>
                     </figure>
-                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>Structure review</figcaption></figure>
+                    <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>Structure review</figcaption></figure>
                   </div>
-                  <p>Compare interface confidence (ipTM), similarity to a reference structure (RMSD), and distance to the active site. Heat maps and PyMOL overlays help shortlist candidates.</p>
+                  <p>Keep the designs that look like the best fit.</p>
+                  <p class="detail">Compare interface confidence (ipTM), similarity to a reference structure (RMSD), and distance to the active site. Heat maps and PyMOL overlays help shortlist candidates.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Refine designs</h4>
@@ -230,22 +249,28 @@
                     <img src="highlight-figures/refinement-workflow.svg" width="735" height="447"
                       alt="RFdiffusion3 schematic. One existing binder branches into three alternative designs. Cyan shows the preserved region and orange shows the redesigned region.">
                   </figure>
-                  <p>Explore alternative binder designs with RFdiffusion3. Shortlisted candidates can then move to lab testing.</p>
+                  <p>Try new versions of the best ones. The strongest can move to lab testing.</p>
+                  <p class="detail">Explore alternative binder designs with RFdiffusion3. Shortlisted candidates can then move to lab testing.</p>
                 </section>
               </div>
             </template>
           </article>
         </div>
+        <ol class="progress" role="list" aria-label="Project progress">
+          <li class="is-now" aria-current="step"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v22H8zM18 40h12M24 32v8"/><path d="M17 25c0-8 5 0 7-4s7-4 7 0"/></svg><strong>Design on a computer</strong><span>Now</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 7h10M21 7v13L10 38c-1 2 0 4 3 4h22c3 0 4-2 3-4L27 20V7M15 31h18"/></svg><strong>Test in the lab</strong></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V20M24 27C12 27 9 19 9 11c10 0 15 5 15 16ZM24 22c0-9 5-14 15-14 0 9-4 14-15 14ZM14 42h20"/></svg><strong>Protect potato plants</strong></li>
+        </ol>
         <article id="post-reader" aria-labelledby="post-title" hidden>
           <header class="reader-header">
             <div>
-              <p class="eyebrow" id="post-category"></p>
               <h3 id="post-title" tabindex="-1"></h3>
             </div>
             <div class="reader-controls" role="group" aria-label="Research note navigation">
-              <button type="button" class="reader-button" id="previous-note"><span aria-hidden="true">←</span> Previous</button>
-              <button type="button" class="reader-button" id="next-note">Next <span aria-hidden="true">→</span></button>
-              <button type="button" class="reader-button reader-close" aria-label="Close note">Close note <span aria-hidden="true">×</span></button>
+              <button type="button" class="detail-toggle" id="detail-toggle" aria-pressed="false"><span class="switch" aria-hidden="true"></span>Technical details</button>
+              <button type="button" class="icon-button" id="previous-note" aria-label="Previous note"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg></button>
+              <button type="button" class="icon-button" id="next-note" aria-label="Next note"><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
+              <button type="button" class="icon-button reader-close" aria-label="Close note"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
             </div>
           </header>
           <div class="reader-inner">
@@ -258,7 +283,6 @@
     <section class="communication shell" id="communication" aria-labelledby="communication-title">
       <div class="research-overview">
         <header class="research-overview-header">
-          <p>Scientific communication</p>
           <h2 id="communication-title">What Presentations Taught Me</h2>
         </header>
         <div class="communication-layout">
@@ -356,9 +380,9 @@
         <header class="research-overview-header press-heading">
           <h2 id="featured-in-title">Featured In</h2>
           <div class="press-controls" role="group" aria-label="Featured stories" hidden>
-            <button type="button" aria-label="Previous feature" aria-controls="press-slides" data-press-step="-1"><span aria-hidden="true">←</span></button>
+            <button type="button" aria-label="Previous feature" aria-controls="press-slides" data-press-step="-1"><svg class="icon" aria-hidden="true"><use href="#icon-left"/></svg></button>
             <span class="press-count" aria-live="polite"></span>
-            <button type="button" aria-label="Next feature" aria-controls="press-slides" data-press-step="1"><span aria-hidden="true">→</span></button>
+            <button type="button" aria-label="Next feature" aria-controls="press-slides" data-press-step="1"><svg class="icon" aria-hidden="true"><use href="#icon-right"/></svg></button>
           </div>
         </header>
         <div class="press-slides" id="press-slides">
@@ -373,7 +397,7 @@
               </div>
               <h3>Eighteen Spartan Engineers honored at Undergraduate Research Forum</h3>
               <p>The article recognizes my first-place award at the 2026 University Undergraduate Research and Arts Forum (UURAF).</p>
-              <a class="press-link" href="https://engineering.msu.edu/news/eighteen-spartan-engineers-honored-undergraduate-research-forum" target="_blank" rel="noopener noreferrer">Read article <span aria-hidden="true">→</span></a>
+              <a class="press-link" href="https://engineering.msu.edu/news/eighteen-spartan-engineers-honored-undergraduate-research-forum" target="_blank" rel="noopener noreferrer">Read article</a>
             </div>
           </article>
           <article class="press-card" inert>
@@ -387,13 +411,12 @@
               </div>
               <h3>Selected for MSU Neighborhood Poster Initiative</h3>
               <p>My research poster was one of 30 selected for display in neighborhood engagement centers across campus.</p>
-              <a class="press-link" href="https://urca.msu.edu/showcase" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="press-card" inert>
             <div class="press-event-art">
               <img src="ggs-program-logo.png" width="565" height="571" alt="Genetics and Genome Sciences program logo" loading="lazy" decoding="async">
-              <p><strong>GGS Day 2026</strong><br>Genetics in the Age of AI</p>
+              <p><strong>GGS Day 2026</strong><br>AI in the Age of Genetics</p>
               <p>Michigan State University</p>
             </div>
             <div class="press-copy">
@@ -403,7 +426,7 @@
               </div>
               <h3>GGS Day 2026: Genetics and Genome Sciences Annual Symposium</h3>
               <p>I received first place for my poster presentation.</p>
-              <a class="press-link" href="https://www.linkedin.com/posts/ggsday2026-genetics-genomesciences-ugcPost-7459630168723312640-dclG/" target="_blank" rel="noopener noreferrer">Read LinkedIn post <span aria-hidden="true">→</span></a>
+              <a class="press-link" href="https://www.linkedin.com/posts/ggsday2026-genetics-genomesciences-ugcPost-7459630168723312640-dclG/" target="_blank" rel="noopener noreferrer">Read LinkedIn post</a>
             </div>
           </article>
         </div>
@@ -430,19 +453,7 @@
             </div>
           </div>
           <div class="award-research">
-            <button type="button" class="award-toggle" aria-expanded="false" aria-controls="research-awards-list">
-              Research Awards
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg>
-            </button>
-            <div class="award-photos" id="research-awards-photos">
-              <figure class="award-photo">
-                <img src="research-awards-photo.png" width="622" height="673" alt="Anish standing with his first-place research poster certificate." loading="lazy" decoding="async">
-              </figure>
-              <figure class="award-photo">
-                <img src="research-poster-session.jpg" width="1100" height="825" alt="Anish discussing his research poster with a visitor at a poster session." loading="lazy" decoding="async">
-              </figure>
-            </div>
-            <ul class="award-list" id="research-awards-list" hidden>
+            <ul class="award-list">
               <li>First place, poster presentation at the 2026 Undergraduate Research and Arts Forum (UURAF)</li>
               <li>First place, research poster presentation at GGS Day 2026</li>
               <li>Undergraduate Research Office travel support for conferences (twice)</li>
@@ -450,6 +461,14 @@
               <li>Honors Research Scholar Fellowship</li>
               <li>Pathway to Research funding recipient</li>
             </ul>
+            <div class="award-photos">
+              <figure class="award-photo">
+                <img src="research-awards-photo.png" width="622" height="673" alt="Anish standing with his first-place research poster certificate." loading="lazy" decoding="async">
+              </figure>
+              <figure class="award-photo">
+                <img src="research-poster-session.jpg" width="1100" height="825" alt="Anish discussing his research poster with a visitor at a poster session." loading="lazy" decoding="async">
+              </figure>
+            </div>
           </div>
         </div>
       </div>

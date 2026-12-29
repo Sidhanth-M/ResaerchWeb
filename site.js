@@ -5,7 +5,7 @@
   const previous = reader.querySelector('#previous-note');
   const next = reader.querySelector('#next-note');
   const title = document.querySelector('#post-title');
-  const category = document.querySelector('#post-category');
+  const detailToggle = reader.querySelector('#detail-toggle');
   const body = document.querySelector('#post-body');
   const postLinks = [...document.querySelectorAll('[data-post]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,9 +21,8 @@
     const link = postLinks[index];
     const post = link.closest('article');
     title.textContent = link.textContent;
-    category.textContent = post.querySelector('.post-meta').textContent + ' / Research note';
-    const content = post.querySelector('.post-content')?.content ?? post.querySelector('.post-summary');
-    body.replaceChildren(content.cloneNode(true));
+    // Every card in index.html needs a <template class="post-content">.
+    body.replaceChildren(post.querySelector('.post-content').content.cloneNode(true));
     previous.hidden = index === 0;
     next.hidden = index === postLinks.length - 1;
   }
@@ -76,12 +75,14 @@
       while (requestedPost() !== activePost) {
         const index = requestedPost();
         if (index < 0) {
-          await play([[reader, [resting, { opacity: 0, transform: 'translateY(5px)' }], 170]]);
+          const elsewhere = location.hash && location.hash !== '#notes';
+          if (!elsewhere) await play([[reader, [resting, { opacity: 0, transform: 'translateY(5px)' }], 170]]);
           reader.hidden = true;
           cards.hidden = false;
           const link = postLinks[activePost];
           link.setAttribute('aria-expanded', 'false');
-          if (closing || location.hash === '#notes') {
+          if (elsewhere) document.querySelector(location.hash)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+          else {
             link.focus({ preventScroll: true });
             if (closing) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
           }
@@ -149,6 +150,10 @@
     });
   }
 
+  detailToggle.addEventListener('click', () => {
+    const show = reader.classList.toggle('show-details');
+    detailToggle.setAttribute('aria-pressed', String(show));
+  });
   reader.querySelector('.reader-close').addEventListener('click', closePost);
   reader.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -243,18 +248,14 @@
 })();
 
 (() => {
-  const button = document.querySelector('.award-toggle');
-  const list = document.getElementById(button.getAttribute('aria-controls'));
-  const photos = document.querySelector('#research-awards-photos');
-
-  for (const [index, award] of Array.from(list.children).entries()) {
-    award.style.setProperty('--award-index', index);
-  }
-
-  button.addEventListener('click', () => {
-    const expanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!expanded));
-    list.hidden = expanded;
-    photos.hidden = !expanded;
-  });
+  const list = document.querySelector('.award-list');
+  const trophy = document.querySelector('.award-art');
+  for (const [index, award] of [...list.children].entries()) award.style.setProperty('--award-index', index);
+  list.classList.add('will-reveal');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    list.classList.add('is-visible');
+    observer.disconnect();
+  }, { threshold: .2 }).observe(list);
+  new IntersectionObserver(([entry]) => trophy.classList.toggle('is-visible', entry.isIntersecting)).observe(trophy);
 })();

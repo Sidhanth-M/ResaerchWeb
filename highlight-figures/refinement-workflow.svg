@@ -2,7 +2,7 @@
   <defs>
     <path id="outline" d="M137 165C117 131 77 123 48 137C24 149 20 171 44 191C59 203 83 215 81 231C80 242 68 250 62 254C92 273 125 256 149 227C171 200 177 183 137 165Z"/>
   </defs>
-  <rect width="735" height="447" rx="14" fill="#171321"/>
+  <rect width="735" height="447" rx="14" fill="none"/>
   <g fill="none" stroke-linecap="round">
     <use href="#outline" stroke="#28b5c3" stroke-width="15"/>
     <path d="M60 235C80 268 105 261 137 229" stroke="#efad55" stroke-width="15"/>
