@@ -169,47 +169,86 @@
 })();
 
 (() => {
-  const controls = document.querySelector('.press-controls');
-  const slides = [...document.querySelectorAll('.press-slides .press-card')];
+  const section = document.querySelector('#featured-in');
+  const controls = section?.querySelector('.press-controls');
+  const dotsWrap = section?.querySelector('.press-dots');
+  const slides = [...(section?.querySelectorAll('.press-slides .press-card') ?? [])];
+  if (!controls || !slides.length) return;
+
   const count = controls.querySelector('.press-count');
+  const dots = [...(dotsWrap?.querySelectorAll('[data-press-index]') ?? [])];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   let sliding = false;
 
-  for (const button of controls.querySelectorAll('[data-press-step]')) {
-    button.addEventListener('click', async () => {
-      if (sliding) return;
-      const step = Number(button.dataset.pressStep);
-      const outgoing = slides[current];
-      current = (current + step + slides.length) % slides.length;
-      const incoming = slides[current];
-      const animate = !reducedMotion.matches;
-      outgoing.classList.toggle('is-leaving', animate);
-      outgoing.classList.remove('is-current');
-      outgoing.inert = true;
-      incoming.classList.add('is-current');
-      incoming.inert = false;
-      count.textContent = `${current + 1} of ${slides.length}`;
-      if (!animate) return;
+  function syncIndicators() {
+    count.textContent = `${current + 1} of ${slides.length}`;
+    for (const [index, dot] of dots.entries()) {
+      dot.setAttribute('aria-current', String(index === current));
+    }
+  }
 
-      sliding = true;
-      const neutral = { transform: 'translateX(0)' };
-      const timing = { duration: 460, easing: 'cubic-bezier(.25, .65, .3, 1)', fill: 'both' };
-      const movement = [
-        outgoing.animate([neutral, { transform: `translateX(${-step * 100}%)` }], timing),
-        incoming.animate([{ transform: `translateX(${step * 100}%)` }, neutral], timing),
-      ];
-      try {
-        await Promise.all(movement.map(animation => animation.finished));
-      } finally {
-        outgoing.classList.remove('is-leaving');
-        for (const animation of movement) animation.cancel();
-        sliding = false;
-      }
+  async function showSlide(target, direction) {
+    if (sliding || target === current) return;
+    const outgoing = slides[current];
+    const incoming = slides[target];
+    current = target;
+    const animate = !reducedMotion.matches;
+    outgoing.classList.toggle('is-leaving', animate);
+    outgoing.classList.remove('is-current');
+    outgoing.inert = true;
+    incoming.classList.add('is-current');
+    incoming.inert = false;
+    syncIndicators();
+    if (!animate) return;
+
+    sliding = true;
+    const neutral = { opacity: 1, transform: 'translateX(0)' };
+    const timing = { duration: 360, easing: 'cubic-bezier(.22, .8, .28, 1)', fill: 'both' };
+    const movement = [
+      outgoing.animate([neutral, { opacity: 0, transform: `translateX(${-direction * 4.5}%)` }], timing),
+      incoming.animate([{ opacity: 0, transform: `translateX(${direction * 4.5}%)` }, neutral], timing),
+    ];
+    const finishEarly = () => {
+      if (reducedMotion.matches) movement.forEach(animation => animation.finish());
+    };
+    reducedMotion.addEventListener('change', finishEarly);
+    try {
+      await Promise.all(movement.map(animation => animation.finished));
+    } finally {
+      reducedMotion.removeEventListener('change', finishEarly);
+      outgoing.classList.remove('is-leaving');
+      for (const animation of movement) animation.cancel();
+      sliding = false;
+    }
+  }
+
+  for (const button of controls.querySelectorAll('[data-press-step]')) {
+    button.addEventListener('click', () => {
+      const step = Number(button.dataset.pressStep);
+      const target = (current + step + slides.length) % slides.length;
+      showSlide(target, step);
     });
   }
-  count.textContent = `1 of ${slides.length}`;
+
+  for (const dot of dots) {
+    dot.addEventListener('click', () => {
+      const target = Number(dot.dataset.pressIndex);
+      showSlide(target, Math.sign(target - current) || 1);
+    });
+    dot.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const target = (current + step + slides.length) % slides.length;
+      dots[target]?.focus({ preventScroll: true });
+      showSlide(target, step);
+    });
+  }
+
+  syncIndicators();
   controls.hidden = false;
+  if (dotsWrap) dotsWrap.hidden = false;
 })();
 
 (() => {
