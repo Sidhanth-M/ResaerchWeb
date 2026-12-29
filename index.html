@@ -41,7 +41,6 @@
       <nav aria-label="Main navigation">
         <a href="#notes">Current Research</a>
         <a href="#communication">Presentations</a>
-        <a class="structure-nav" href="#structure">Structure</a>
         <a href="#awards">Awards</a>
       </nav>
     </div>
@@ -73,8 +72,6 @@
 
         <figure class="specimen" aria-labelledby="structure-name">
           <div class="specimen-art">
-            <div class="orbital orbital-outer" aria-hidden="true"></div>
-            <div class="orbital orbital-inner" aria-hidden="true"></div>
             <canvas id="protein" tabindex="0" aria-label="Rotating ribbon model of Binder 98 with a Fusarium oxysporum CAZyme. Drag or use the arrow keys to rotate. On a touch screen, swipe sideways to rotate."></canvas>
             <div class="structure-callouts" aria-hidden="true" hidden>
               <svg class="callout-arrow" width="100%" height="100%">
@@ -112,7 +109,6 @@
               </div>
             </div>
           </figcaption>
-          <p class="touch-hint">Swipe sideways to rotate</p>
         </figure>
       </div>
     </section>
@@ -164,7 +160,7 @@
                     <figure><img src="highlight-figures/complex-clear.webp" alt=""><figcaption>Modeled complex</figcaption></figure>
                     <figure><img src="highlight-figures/active-clear.webp" alt=""><figcaption>Active-site region</figcaption></figure>
                   </div>
-                  <p>Find where the two proteins touch.</p>
+                  <p>Predict where the two proteins come close.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Engineering better interactions</h4>
@@ -196,7 +192,27 @@
           </article>
           <article class="post-card highlight-card">
             <h3><a href="#research-methodology" data-post="research-methodology">What specifically am I doing to achieve it?</a></h3>
-            <img class="highlight-cover highlight-workflow" src="highlight-figures/workflow.svg" alt="Target, complex, evaluation, then refinement." width="320" height="228" loading="lazy">
+            <svg class="highlight-cover highlight-workflow" viewBox="0 0 320 228" role="img" aria-label="Target, complex, evaluation, then refinement.">
+              <defs>
+                <linearGradient id="cover-1" gradientUnits="userSpaceOnUse" x1="66" x2="167" y1="60" y2="60"><stop stop-color="var(--step-1)"/><stop offset="1" stop-color="var(--step-2)"/></linearGradient>
+                <linearGradient id="cover-2" gradientUnits="userSpaceOnUse" x1="211" x2="112" y1="60" y2="158"><stop stop-color="var(--step-2)"/><stop offset="1" stop-color="var(--step-3)"/></linearGradient>
+                <linearGradient id="cover-3" gradientUnits="userSpaceOnUse" x1="150" x2="250" y1="158" y2="158"><stop stop-color="var(--step-3)"/><stop offset="1" stop-color="var(--step-4)"/></linearGradient>
+              </defs>
+              <g fill="none" stroke-linecap="round">
+                <g stroke-width="13" opacity=".2"><path d="M66 55H167" stroke="url(#cover-1)"/><path d="M209 55C249 55 250 107 212 107H112C74 107 74 158 111 158" stroke="url(#cover-2)"/><path d="M153 158H253" stroke="url(#cover-3)"/></g>
+                <g stroke-width="2.5"><path d="M66 55H167" stroke="url(#cover-1)"/><path d="M209 55C249 55 250 107 212 107H112C74 107 74 158 111 158" stroke="url(#cover-2)"/><path d="M153 158H253" stroke="url(#cover-3)"/></g>
+              </g>
+              <g fill="var(--panel)" stroke-width="2">
+                <circle cx="45" cy="55" r="21" stroke="var(--step-1)"/><circle cx="188" cy="55" r="21" stroke="var(--step-2)"/><circle cx="132" cy="158" r="21" stroke="var(--step-3)"/><circle cx="274" cy="158" r="21" stroke="var(--step-4)"/>
+              </g>
+              <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="var(--step-1)"><circle cx="45" cy="55" r="10"/><circle cx="45" cy="55" r="4"/></g>
+                <path d="M195 49a9 9 0 1 0 0 12M191 55h9" stroke="var(--step-2)"/>
+                <path d="m123 158 6 6 12-13" stroke="var(--step-3)"/>
+                <path d="M266 162a9 9 0 0 0 16-3M282 154a9 9 0 0 0-16 3M283 165v-6h-6M265 151v6h6" stroke="var(--step-4)"/>
+              </g>
+              <g fill="var(--subtle)" font-size="13" text-anchor="middle"><text x="45" y="95">Target</text><text x="188" y="95">Complex</text><text x="132" y="198">Evaluation</text><text x="274" y="198">Refinement</text></g>
+            </svg>
             <span class="card-open"><svg class="icon" aria-hidden="true"><use href="#icon-open"/></svg></span>
             <template class="post-content">
               <div class="highlight-panels method-panels">
@@ -206,7 +222,7 @@
                     <figure><img src="highlight-figures/enzyme-clear.webp" alt=""><figcaption>Target CAZyme</figcaption></figure>
                     <figure>
                       <svg viewBox="0 0 140 100" aria-hidden="true">
-                        <defs><pattern id="sequence-blocks" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H8V12H0Z" fill="#66a7bb"/><path d="M9 0H14V12H9Z" fill="#ad86ba"/><path d="M15 0H19V12H15Z" fill="#80a85d"/></pattern></defs>
+                        <defs><pattern id="sequence-blocks" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H8V12H0Z" fill="var(--step-2)"/><path d="M9 0H14V12H9Z" fill="var(--step-1)"/><path d="M15 0H19V12H15Z" fill="var(--step-3)"/></pattern></defs>
                         <path d="M10 22H110V34H10ZM30 44H130V56H30ZM10 66H90V78H10Z" fill="url(#sequence-blocks)"/>
                       </svg>
                       <figcaption>Sequence comparison</figcaption>
@@ -217,17 +233,17 @@
                 <section class="highlight-panel">
                   <h4>Predict interactions</h4>
                   <img src="highlight-figures/complex-clear.webp" alt="A predicted binder–enzyme complex.">
-                  <p>Use AlphaFold 3, an AI tool, to predict how each design fits each enzyme.</p>
+                  <p>Use AlphaFold 3, an AI tool, to predict how 100 designs fit 7 enzymes.</p>
                 </section>
                 <section class="highlight-panel">
                   <h4>Compare the results</h4>
                   <div class="note-visual note-comparison">
                     <figure>
                       <svg viewBox="0 0 112 112" aria-hidden="true">
-                        <rect x="8" y="8" width="96" height="96" rx="4" fill="#382250" stroke="#665083" stroke-width="2"/>
-                        <path fill="#7668ad" d="M24 8h16v16H24zm16 16h16v16H40zm48 16h16v16H88zM8 56h16v16H8zm24 16h16v16H32z"/>
-                        <path fill="#57a793" d="M8 24h16v16H8zm32 32h16v16H40zm16 16h16v16H56zm16-32h16v16H72z"/>
-                        <path fill="#e3cc57" d="M8 8h16v16H8zm16 16h16v16H24zm16 16h16v16H40zm16 16h16v16H56zm16 16h16v16H72zm16 16h16v16H88z"/>
+                        <rect x="8" y="8" width="96" height="96" rx="4" fill="var(--raised)" stroke="var(--line-strong)" stroke-width="2"/>
+                        <path fill="var(--step-1)" d="M24 8h16v16H24zm16 16h16v16H40zm48 16h16v16H88zM8 56h16v16H8zm24 16h16v16H32z"/>
+                        <path fill="var(--step-3)" d="M8 24h16v16H8zm32 32h16v16H40zm16 16h16v16H56zm16-32h16v16H72z"/>
+                        <path fill="var(--step-4)" d="M8 8h16v16H8zm16 16h16v16H24zm16 16h16v16H40zm16 16h16v16H56zm16 16h16v16H72zm16 16h16v16H88z"/>
                       </svg>
                       <figcaption>Heat-map schematic</figcaption>
                     </figure>
@@ -238,8 +254,19 @@
                 <section class="highlight-panel">
                   <h4>Refine designs</h4>
                   <figure class="refinement-visual">
-                    <img src="highlight-figures/refinement-workflow.svg" width="735" height="447"
-                      alt="RFdiffusion3 schematic. One existing binder branches into three alternative designs. Cyan shows the preserved region and orange shows the redesigned region.">
+                    <svg viewBox="0 20 735 380" role="img" aria-label="One existing design branches into three alternatives. Cyan is the preserved region and orange is the redesigned region.">
+                      <defs><path id="refine-outline" d="M137 165C117 131 77 123 48 137C24 149 20 171 44 191C59 203 83 215 81 231C80 242 68 250 62 254C92 273 125 256 149 227C171 200 177 183 137 165Z"/></defs>
+                      <g fill="none" stroke-linecap="round">
+                        <use href="#refine-outline" stroke="#28b5c3" stroke-width="15"/>
+                        <path d="M60 235C80 268 105 261 137 229" stroke="#efad55" stroke-width="15"/>
+                        <g stroke="var(--subtle)" stroke-width="2.5"><path d="M188 194H288"/><path d="M485 194C527 194 546 125 559 83M485 194H561M485 194C527 194 546 263 559 305" stroke-dasharray="5 8"/></g>
+                        <g stroke="#28b5c3" stroke-width="15"><use href="#refine-outline" transform="translate(570 -48) scale(.65)"/><use href="#refine-outline" transform="translate(570 66) scale(.65)"/><use href="#refine-outline" transform="translate(570 180) scale(.65)"/></g>
+                        <g stroke="#efad55" stroke-width="10"><path d="M607 107C624 134 644 135 662 107"/><path d="M607 220C627 249 650 200 669 230"/><path d="M607 334C626 321 646 320 664 345"/></g>
+                      </g>
+                      <rect x="290" y="154" width="200" height="80" rx="16" fill="var(--raised)" stroke="var(--line-strong)" stroke-width="2.5"/>
+                      <g fill="var(--ink)" font-size="29"><text x="390" y="204" text-anchor="middle">RFdiffusion3</text><text x="10" y="310">Existing design</text><text x="728" y="392" text-anchor="end">New designs</text></g>
+                    </svg>
+                    <figcaption class="refine-key"><span>Kept</span><span>Changed</span></figcaption>
                   </figure>
                   <p>Try new versions of the best ones. The strongest can move to lab testing.</p>
                 </section>
@@ -299,7 +326,6 @@
                     <g class="method-layer-sheen"></g>
                   </g>
                   <path class="method-lead-spark" pathLength="1" fill="none" filter="url(#method-blur-flow)"/>
-                  <path class="method-flow-pulse" pathLength="1" fill="none" filter="url(#method-blur-flow)"/>
                 </svg>
               </div>
             </template>
@@ -534,8 +560,8 @@
     <div class="footer-links">
       <a class="footer-icon" href="https://www.linkedin.com/in/anishpravinjadhav/" target="_blank" rel="noopener noreferrer" aria-label="Anish Pravin Jadhav on LinkedIn">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <rect width="24" height="24" rx="2" fill="#0a66c2"/>
-          <path fill="#fff" d="M6 8.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM4.5 9.7h3v9.8h-3zM9.8 9.7h2.9V11h.04c.4-.77 1.4-1.58 2.9-1.58 3.1 0 3.67 2.04 3.67 4.69v5.39h-3.03v-4.78c0-1.14-.02-2.61-1.59-2.61-1.59 0-1.83 1.24-1.83 2.53v4.86H9.8z"/>
+          <rect width="24" height="24" rx="4" fill="currentColor"/>
+          <path fill="var(--background)" d="M6 8.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM4.5 9.7h3v9.8h-3zM9.8 9.7h2.9V11h.04c.4-.77 1.4-1.58 2.9-1.58 3.1 0 3.67 2.04 3.67 4.69v5.39h-3.03v-4.78c0-1.14-.02-2.61-1.59-2.61-1.59 0-1.83 1.24-1.83 2.53v4.86H9.8z"/>
         </svg>
       </a>
       <a class="footer-icon" href="mailto:jadhava1@msu.edu" aria-label="Email Anish at jadhava1@msu.edu">

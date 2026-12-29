@@ -179,6 +179,7 @@
   let height = 0;
   let camera;
   let drag = null;
+  let turnedByHand = false;
   const lens = { zoom: 1, dim: 0, focus: 0 };
 
   function project(point, view, out) {
@@ -442,6 +443,7 @@
       drag.started = true;
       setSpinning(false);
     }
+    turnedByHand = true;
     yaw += horizontal * .009;
     // Positive pitch moves the front of the model up on the canvas.
     pitch -= vertical * .009;
@@ -455,6 +457,7 @@
     if (!Object.hasOwn(rotations, event.key)) return;
     event.preventDefault();
     const [horizontal, vertical] = rotations[event.key];
+    turnedByHand = true;
     yaw += horizontal;
     pitch += vertical;
     setSpinning(false);
@@ -487,6 +490,7 @@
     isSpinning: () => spinning,
     animateTo(goal, duration) {
       const id = ++move;
+      turnedByHand = false;
       const from = { yaw, pitch, ...lens };
       const target = { ...goal };
       if ('yaw' in target) {
@@ -503,6 +507,10 @@
           if (id !== move) return resolve();
           const progress = Math.min(1, Math.max(0, (now - start) / duration));
           const eased = 1 - (1 - progress) ** 3;
+          if (turnedByHand) {
+            delete target.yaw;
+            delete target.pitch;
+          }
           setView(Object.fromEntries(Object.entries(target).map(([key, value]) => [key, from[key] + (value - from[key]) * eased])));
           if (progress < 1) requestAnimationFrame(step);
           else resolve();

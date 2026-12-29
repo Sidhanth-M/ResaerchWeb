@@ -49,7 +49,6 @@ const methodPath = (() => {
     const sheenG = svg.querySelector('.method-layer-sheen');
     const revealPath = svg.querySelector('.method-reveal-stroke');
     const leadSpark = svg.querySelector('.method-lead-spark');
-    const flowPulse = svg.querySelector('.method-flow-pulse');
 
     const setLineGrad = (id, x1, y1, x2, y2, stops) => {
       const grad = svg.querySelector(`#${id}`);
@@ -173,9 +172,8 @@ const methodPath = (() => {
 
     revealPath.setAttribute('d', fullD);
     leadSpark.setAttribute('d', fullD);
-    flowPulse.setAttribute('d', fullD);
     panels.forEach((panel, i) => {
-      const delay = Math.round(bezierTime(fractions[i]) * 1500);
+      const delay = i === 0 ? 0 : Math.round(bezierTime(fractions[i]) * 1500);
       panel.style.setProperty('--step-delay', `${delay}ms`);
     });
   }

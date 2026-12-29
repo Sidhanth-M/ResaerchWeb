@@ -29,7 +29,7 @@
       const radius = .35 + strength ** 3 * .83;
       const dimBehindCopy = x < .38 && y > .29 && y < .69 ? .68 : 1;
       context.globalAlpha = (.19 + strength * .61) * dimBehindCopy;
-      context.fillStyle = i % 5 === 0 ? '#dbb7ff' : '#fff8ff';
+      context.fillStyle = i % 5 === 0 ? '#d9dcec' : '#fff8ff';
       context.beginPath();
       context.arc(x * width, y * height, radius, 0, Math.PI * 2);
       context.fill();

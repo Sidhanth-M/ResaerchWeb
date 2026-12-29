@@ -84,12 +84,11 @@
           cards.hidden = false;
           const link = postLinks[activePost];
           link.setAttribute('aria-expanded', 'false');
-          if (elsewhere) document.querySelector(location.hash)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+          if (elsewhere) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' });
           else {
             link.focus({ preventScroll: true });
-            if (closing) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+            link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
           }
-          closing = false;
           if (!location.hash || location.hash === '#notes') await animateOverview(activePost, false);
         } else if (activePost < 0) {
           const link = postLinks[index];
@@ -118,6 +117,7 @@
         activePost = index;
       }
     } finally {
+      closing = false;
       overview.removeAttribute('aria-busy');
       syncing = false;
     }
@@ -149,6 +149,7 @@
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (syncing || activePost >= 0) return;
       link.focus({ preventScroll: true });
       history.pushState({ foldNoteOpened: true }, '', link.hash);
       syncPost();
@@ -261,7 +262,7 @@
       if (!entry.isIntersecting) return;
       reveal();
       observer.disconnect();
-    }, { threshold: .15 }).observe(list);
+    }, { threshold: .35 }).observe(list);
     new IntersectionObserver(([entry]) => trophy.classList.toggle('is-visible', entry.isIntersecting)).observe(trophy);
   } else {
     reveal();
