@@ -301,7 +301,7 @@
       scale: size * .48 / radius,
       ...viewRotation(watermarkYaw, -.08),
     });
-    if (!motionPreference.matches) watermarkTimer = setTimeout(drawWatermark, 90);
+    if (!motionPreference.matches) watermarkTimer = setTimeout(drawWatermark, 40);
   }
 
   function syncWatermark() {
@@ -319,8 +319,8 @@
     if (!triedWatermark) {
       triedWatermark = true;
       const overlay = ambient.cloneNode();
-      overlay.width = overlay.height = 288;
-      paintWatermark = createProteinRenderer(overlay, getMesh, radius, { antialias: false });
+      overlay.width = overlay.height = 640;
+      paintWatermark = createProteinRenderer(overlay, getMesh, radius, { antialias: true });
       if (paintWatermark) {
         animatedWatermark = overlay;
         overlay.classList.add('ambient-animated');

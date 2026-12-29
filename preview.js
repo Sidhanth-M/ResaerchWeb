@@ -5,7 +5,7 @@
   box.className = 'theme-preview';
   box.setAttribute('role', 'group');
   box.setAttribute('aria-label', 'Preview colors');
-  box.innerHTML = '<button type="button" data-value="">Green</button><button type="button" data-value="purple">Purple</button>';
+  box.innerHTML = '<button type="button" data-value="">Purple (now)</button><button type="button" data-value="msu">MSU green mock-up</button>';
   function set(theme) {
     if (theme) root.dataset.theme = theme;
     else delete root.dataset.theme;
@@ -15,6 +15,6 @@
     const button = event.target.closest('button');
     if (button) set(button.dataset.value);
   });
-  set(new URLSearchParams(location.search).get('theme') === 'purple' ? 'purple' : '');
+  set(new URLSearchParams(location.search).get('theme') === 'msu' ? 'msu' : '');
   document.body.append(box);
 })();

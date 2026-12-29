@@ -5,7 +5,6 @@
   const previous = reader.querySelector('#previous-note');
   const next = reader.querySelector('#next-note');
   const title = document.querySelector('#post-title');
-  const detailToggle = reader.querySelector('#detail-toggle');
   const body = document.querySelector('#post-body');
   const postLinks = [...document.querySelectorAll('[data-post]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -150,10 +149,6 @@
     });
   }
 
-  detailToggle.addEventListener('click', () => {
-    const show = reader.classList.toggle('show-details');
-    detailToggle.setAttribute('aria-pressed', String(show));
-  });
   reader.querySelector('.reader-close').addEventListener('click', closePost);
   reader.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
